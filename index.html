@@ -1,0 +1,1817 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<meta name="theme-color" content="#0A2A30" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مفرداتي">
+<title>مفرداتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+:root{--bg:#F1F5F5;--card:#fff;--ink:#0E2429;--muted:#5A6F76;--line:#DAE4E5;--brand:#0F766E;--brand-ink:#fff;--hl:#FFD43B;--mark:rgba(255,212,59,.72);--ok:#15803D;--okbg:#DCF4E3;--okink:#14532D;--bad:#D92D3A;--badbg:#FDE3E5;--chip:#E6EDEE;--sh:0 1px 2px rgba(14,36,41,.05),0 10px 26px -16px rgba(14,36,41,.3);--up:0 2px 4px rgba(14,36,41,.06),0 20px 38px -18px rgba(14,36,41,.4);--ease:cubic-bezier(.22,.9,.3,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#091114;--card:#111E23;--ink:#E7F0F0;--muted:#8CA4AA;--line:#1D3137;--brand:#2DBDAA;--brand-ink:#04211D;--mark:rgba(255,212,59,.3);--okbg:#0E2E1E;--okink:#86E3A3;--badbg:#38171B;--chip:#172A30;--sh:0 1px 2px rgba(0,0,0,.4),0 12px 28px -16px rgba(0,0,0,.7);--up:0 22px 40px -18px rgba(0,0,0,.85)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:10px}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.wrap{max-width:920px;margin:0 auto;padding:16px 16px calc(84px + env(safe-area-inset-bottom))}
+.wrap.fresh{animation:rise .22s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+:root{--hdr:linear-gradient(135deg,#13897D 0%,#0E6B6A 55%,#0B5560 100%);--glow:rgba(255,212,59,.42);--glass:rgba(255,255,255,.16);--glass-b:rgba(255,255,255,.26)}
+@media(prefers-color-scheme:dark){:root{--hdr:linear-gradient(135deg,#0E3B3A 0%,#0A2A30 55%,#081C22 100%);--glow:rgba(255,212,59,.15);--glass:rgba(255,255,255,.08);--glass-b:rgba(255,255,255,.15)}}
+.top{position:sticky;top:0;z-index:20;color:#fff;background:radial-gradient(120% 150% at 0% 0%,var(--glow),transparent 45%),var(--hdr);border-radius:0 0 24px 24px;box-shadow:0 12px 28px -16px rgba(3,30,32,.7)}
+.top.has-hero{position:relative;overflow:hidden;border-radius:0 0 36px 36px}
+.top .icon-btn{background:var(--glass);border-color:var(--glass-b);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.top .muted{color:rgba(255,255,255,.8)}
+.top .dot{border-color:#0E6B6A}
+.hero-in{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:8px 16px 30px}
+.hero-in h2{margin:0;font-size:clamp(24px,6.6vw,34px);font-weight:700;line-height:1.35}
+.hero-in p{margin:2px 0 18px;opacity:.88;max-width:36ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:460px}
+.stat{background:var(--glass);border:1px solid var(--glass-b);border-radius:16px;padding:10px 12px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.stat b{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:800;line-height:1.25}
+.stat span{font-size:12px;opacity:.85}
+.hbar{height:8px;max-width:460px;margin-top:14px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.hbar i{display:block;height:100%;border-radius:99px;background:var(--hl);animation:grow 1s var(--ease) .25s backwards}
+@keyframes grow{from{width:0}}
+.top.has-hero::before{content:'Aa';position:absolute;inset-inline-end:-8px;top:-36px;font:800 190px/1 'Plus Jakarta Sans',sans-serif;opacity:.09;transform:rotate(-9deg);pointer-events:none}
+.top.has-hero::after{content:'أ ب';position:absolute;inset-inline-end:120px;bottom:-46px;font:700 120px/1 'IBM Plex Sans Arabic',sans-serif;opacity:.07;transform:rotate(7deg);pointer-events:none}
+.deck{display:none}
+@media(min-width:700px){.deck{display:block;position:absolute;inset-inline-end:24px;top:14px;width:190px;height:140px}
+.deck i{position:absolute;width:140px;height:88px;border-radius:16px;display:grid;place-items:center;font:800 24px/1 'Plus Jakarta Sans','IBM Plex Sans Arabic',sans-serif;font-style:normal;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
+.deck i:first-child{background:#fff;color:#0B5560;inset-inline-start:0;top:34px;transform:rotate(-8deg)}
+.deck i:last-child{background:var(--hl);color:#3A2E00;inset-inline-end:0;top:0;transform:rotate(7deg)}}
+.top-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top))}
+.logo-sm{width:38px;height:38px;flex:none}
+.mark{width:100%;height:100%;display:block}
+.ttl{min-width:0;flex:1}
+.ttl h1{margin:0;font-size:18px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{position:relative;width:40px;height:40px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink);transition:transform .15s var(--ease),border-color .2s,background .2s}
+.icon-btn .ic{width:20px;height:20px}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn.danger{color:var(--bad)}
+.muted{color:var(--muted)}.small{font-size:13px}.center{text-align:center}.pad{padding:18px}.grow{flex:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--sh)}
+.hero{margin-bottom:14px}
+.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden}
+.bar.big{height:10px;margin-bottom:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand),color-mix(in srgb,var(--brand) 50%,var(--hl)));border-radius:99px;transition:width .5s var(--ease)}
+.btn{border:0;background:var(--brand);color:var(--brand-ink);padding:11px 18px;border-radius:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 14px -8px var(--brand);transition:transform .15s var(--ease),filter .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+@media(hover:hover){.btn:hover{filter:brightness(1.08)}.icon-btn:hover{border-color:var(--brand)}}
+.btn.ghost{background:var(--chip);color:var(--ink);box-shadow:none}
+.btn.danger{background:var(--badbg);color:var(--bad);box-shadow:none}
+.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn.wide{width:100%;margin-top:12px;display:flex}
+.btn:disabled{opacity:.45;cursor:default;transform:none;filter:none}
+.chip{border:1px solid var(--line);background:var(--card);padding:5px 14px;border-radius:99px;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:all .2s var(--ease)}
+.chip.on{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.toolbar{display:flex;align-items:center;gap:8px;margin:12px 0;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--brand);font-weight:600;text-decoration:underline;padding:0}
+.sk{display:grid;gap:12px}.sk i{display:block;height:86px;border-radius:20px;background:linear-gradient(100deg,var(--chip) 30%,color-mix(in srgb,var(--chip) 35%,var(--card)) 50%,var(--chip) 70%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+/* home */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:14px}
+.course{overflow:hidden;display:block;transition:transform .3s var(--ease),box-shadow .3s}
+@media(hover:hover){.course:hover{transform:translateY(-4px);box-shadow:var(--up)}}
+.course:active{transform:scale(.98)}
+.cover{position:relative;aspect-ratio:3/2;background:repeating-linear-gradient(0deg,transparent 0 17px,rgba(255,255,255,.09) 17px 18px),linear-gradient(145deg,var(--brand),color-mix(in srgb,var(--brand) 55%,#021a18));display:grid;place-items:center;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:50px;font-weight:800;overflow:hidden}
+.cover .cbg{position:absolute;left:-14%;top:-14%;width:128%;height:128%;max-width:none;object-fit:cover;filter:blur(16px) saturate(1.15) brightness(.94)}
+.cover .cfg{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain}
+.cbody{padding:13px 14px 15px}
+.cbody h3{margin:0 0 10px;font-size:16px;font-weight:700}
+.cbody .bar{margin-bottom:7px;height:6px}
+.card.add{border:1.5px dashed var(--line);display:grid;place-items:center;min-height:190px;color:var(--muted);background:transparent;box-shadow:none;font-weight:600;transition:all .25s var(--ease)}
+.card.add .ic{width:30px;height:30px;display:block;margin:0 auto 6px}
+@media(hover:hover){.card.add:hover{border-color:var(--brand);color:var(--brand);background:color-mix(in srgb,var(--brand) 6%,transparent)}}
+/* tree */
+.nrow{display:flex;align-items:center;gap:8px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;margin-inline-start:calc(var(--d)*20px);box-shadow:var(--sh)}
+.nrow[style*="--d:0"]{border-inline-start:4px solid var(--brand)}
+.chev{width:30px;height:30px;border:0;background:var(--chip);border-radius:9px;flex:none;color:var(--muted);display:grid;place-items:center;transition:transform .2s var(--ease)}
+.chev .ic{width:16px}
+.chev.ghost{background:transparent;cursor:default}
+.dotm{width:5px;height:5px;border-radius:50%;background:var(--line)}
+.ntitle{flex:1;min-width:0;text-align:start;background:none;border:0;padding:2px 0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nmeta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;width:90px;flex:none}
+.nmeta .bar{width:100%;height:5px}
+.badge{font-size:12px;font-weight:600;padding:1px 10px;border-radius:99px;background:var(--chip);color:var(--muted);white-space:nowrap}
+.badge.ok{background:var(--okbg);color:var(--okink)}
+.kind{font-size:11px;font-weight:500;color:var(--muted);background:var(--chip);padding:0 7px;border-radius:6px;margin-inline-start:4px}
+/* tabs */
+.tabs{display:flex;gap:4px;margin:4px 0 16px;background:var(--chip);padding:4px;border-radius:14px}
+.tab{flex:1;text-align:center;padding:9px;border-radius:11px;font-weight:600;color:var(--muted);transition:all .25s var(--ease)}
+.tab.on{background:var(--card);color:var(--brand);box-shadow:var(--sh)}
+/* study: 3D flip card over a stacked deck */
+.deckhead{display:flex;justify-content:center;margin-bottom:10px;font-weight:600;letter-spacing:.04em}
+.stage{position:relative;perspective:1500px;margin-bottom:34px}
+.stage::before,.stage::after{content:'';position:absolute;inset:0;border-radius:28px;background:var(--card);border:1px solid var(--line)}
+.stage::before{transform:translateY(12px) scale(.95);opacity:.75}
+.stage::after{transform:translateY(24px) scale(.9);opacity:.4}
+.scard{position:relative;z-index:1;height:clamp(430px,68vh,510px);transform-style:preserve-3d;transition:transform .5s var(--ease);cursor:pointer;user-select:none}
+.scard.flipped{transform:rotateY(180deg)}
+.scard.in-next{animation:inN .28s var(--ease)}.scard.in-prev{animation:inP .28s var(--ease)}
+@keyframes inN{from{opacity:0;transform:translateX(-46px) rotate(-2deg)}}
+@keyframes inP{from{opacity:0;transform:translateX(46px) rotate(2deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;background:var(--card);border:1px solid var(--line);box-shadow:var(--up);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 20px;text-align:center;overflow:auto}
+.face.bk{transform:rotateY(180deg);background:linear-gradient(165deg,var(--card) 40%,color-mix(in srgb,var(--brand) 11%,var(--card)))}
+.pic{width:min(300px,82%);aspect-ratio:3/2;object-fit:cover;border-radius:18px;box-shadow:var(--sh)}
+.pic.ph{display:grid;place-items:center;background:linear-gradient(145deg,color-mix(in srgb,var(--brand) 18%,var(--card)),var(--mark));font-family:'Plus Jakarta Sans',sans-serif;font-size:72px;font-weight:800;color:var(--brand)}
+.en{font-family:'Plus Jakarta Sans','IBM Plex Sans Arabic',sans-serif;font-size:clamp(30px,9vw,44px);font-weight:800;direction:ltr;line-height:1.4;padding:0 .14em;background:linear-gradient(transparent 56%,var(--mark) 56% 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone;word-break:break-word}
+.en.sm{font-size:20px;font-weight:600;color:var(--muted);background:none}
+.pos{font-size:14px;color:var(--muted);direction:ltr;font-style:italic}
+.ar{font-size:clamp(30px,8.5vw,42px);font-weight:700;color:var(--brand);line-height:1.4}
+.pron{font-size:20px;color:var(--muted)}
+.ex{font-size:17px;color:var(--muted);direction:ltr;max-width:520px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.audio{position:absolute;top:14px;inset-inline-start:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--brand);display:grid;place-items:center;box-shadow:var(--sh);transition:transform .15s var(--ease)}
+.audio .ic{width:22px;height:22px}.audio:active{transform:scale(.9)}
+.nav2{display:flex;gap:10px}
+.nav2 .btn{flex:1;padding:14px;font-size:17px}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:16px;font-size:14px;color:var(--muted)}
+.ctl select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:5px 8px;color:var(--ink)}
+/* test */
+.seg-g{margin-bottom:16px}
+.lg{font-weight:700;margin-bottom:8px}
+.segrow{display:flex;flex-wrap:wrap;gap:8px}
+.segrow label{flex:1 1 auto}
+.segrow input{position:absolute;opacity:0;pointer-events:none}
+.segrow span{display:block;text-align:center;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;transition:all .2s var(--ease)}
+.segrow input:checked+span{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--card));color:var(--brand);font-weight:700}
+.segrow input:focus-visible+span{outline:2.5px solid var(--brand);outline-offset:2px}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:8px 0}
+.check input{accent-color:var(--brand);margin-top:5px}
+.qhead{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600}
+.qbox{padding:26px 18px;text-align:center}
+.qen{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(30px,8.5vw,42px);font-weight:800;direction:ltr;line-height:1.4}
+.qar{font-size:clamp(28px,7.5vw,36px);font-weight:700;color:var(--brand)}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-size:18px;transition:all .2s var(--ease)}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--sh)}}
+.opt:active{transform:scale(.98)}
+.opt.ok{border-color:var(--ok);background:var(--okbg);color:var(--okink);font-weight:700;animation:okpop .4s var(--ease)}
+.opt.bad{border-color:var(--bad);background:var(--badbg);color:var(--bad);animation:shake .4s}
+@keyframes okpop{40%{transform:scale(1.04)}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.tin{width:100%;padding:14px;font-size:20px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);margin-top:16px;text-align:center;transition:border-color .2s,box-shadow .2s}
+.tin:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.fb{margin-top:14px;padding:11px 14px;border-radius:12px;font-weight:600;display:flex;gap:8px;align-items:center;justify-content:center;animation:rise .3s var(--ease)}
+.fb.ok{background:var(--okbg);color:var(--okink)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.row{display:flex;gap:10px;margin-top:14px}.row .btn{flex:1}
+.ring{--p:0;position:relative;width:170px;height:170px;margin:8px auto 14px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--brand) calc(var(--p)*1%),var(--chip) 0);animation:ringIn 1.1s var(--ease) backwards}
+.ring::after{content:'';position:absolute;inset:13px;border-radius:50%;background:var(--card)}
+.ring b{position:relative;z-index:1;font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:800;color:var(--brand)}
+@keyframes ringIn{from{--p:0}}
+.okbox{background:var(--okbg);color:var(--okink);padding:9px 14px;border-radius:12px}
+.wl{list-style:none;padding:0;margin:8px 0;text-align:start}
+.wl li{padding:8px 0;border-bottom:1px solid var(--line)}
+/* words */
+.addbox summary{cursor:pointer;font-weight:700;color:var(--brand)}
+.addgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.addgrid .span{grid-column:1/-1}
+.addgrid input,.bulk textarea,.fld input{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);transition:border-color .2s,box-shadow .2s}
+.addgrid input:focus,.bulk textarea:focus,.fld input:focus,.wcell input:focus,.irow input:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+.bulk{margin-top:12px}.bulk summary{font-size:14px;color:var(--muted)}
+.bulk textarea{margin-top:8px}
+.whead{display:none}
+.wrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;box-shadow:var(--sh);transition:border-color .3s,background .3s}
+.wrow.is-done{border-color:color-mix(in srgb,var(--ok) 55%,var(--line));background:color-mix(in srgb,var(--okbg) 40%,var(--card))}
+.wtop{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.wact{margin-inline-start:auto;display:flex;gap:6px}
+.wcell input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.wcell[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted)}
+.wex{grid-column:1/-1}
+.wdone input{width:22px;height:22px;accent-color:var(--ok)}
+.thumb{width:56px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--chip);overflow:hidden;padding:0;display:grid;place-items:center;color:var(--muted)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+@media(min-width:760px){
+  .wrap{max-width:1040px}
+  .whead{display:grid;grid-template-columns:44px 56px 1.2fr .7fr 1.2fr 1fr 1.6fr 84px;gap:8px;padding:0 12px 6px;font-size:12px;font-weight:600;color:var(--muted)}
+  .wrow{grid-template-columns:44px 56px 1.2fr .7fr 1.2fr 1fr 1.6fr 84px;align-items:center;padding:9px 12px}
+  .wtop{display:contents}
+  .wact{order:10;margin:0}
+  .wex{grid-column:auto}
+  .wcell[data-l]::before{display:none}
+  .addgrid{grid-template-columns:1.2fr .7fr 1.2fr 1fr auto}
+  .addgrid .span{grid-column:1/5}
+}
+/* inbox, telegram panel, pictures */
+.dot{position:absolute;top:-5px;inset-inline-end:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1;border:2px solid var(--bg)}
+.icard{margin-bottom:16px}
+.ihead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.iacts{display:flex;gap:6px;flex-wrap:wrap}
+.igrid{display:grid;gap:12px}
+@media(min-width:760px){.igrid{grid-template-columns:minmax(200px,1fr) 2fr;align-items:start}}
+.srcimg{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+.irow{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--bg)}
+.irow.low{border-color:#F59E0B}
+.irow input{width:100%;min-width:0;padding:7px 9px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+.irow .irtop{grid-column:1/-1;display:flex;gap:6px;align-items:center}
+.irow .span{grid-column:1/-1}
+.badge.warn{background:#FEF3C7;color:#92400E}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-bottom:10px}
+.pthumb{padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--chip);transition:transform .2s var(--ease),border-color .2s}
+.pthumb:hover{border-color:var(--brand);transform:scale(1.03)}
+.pthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.code{font-family:'Plus Jakarta Sans',monospace;font-size:34px;font-weight:800;letter-spacing:7px;direction:ltr;text-align:center;padding:12px;background:var(--chip);border-radius:14px;margin:10px 0;color:var(--brand)}
+.tgrow{padding:9px 0;border-bottom:1px solid var(--line)}
+code{direction:ltr;unicode-bidi:isolate;background:var(--chip);padding:1px 6px;border-radius:6px;font-size:13px}
+.tgsteps{margin:8px 0;padding-inline-start:22px;line-height:1.9;font-size:14px}
+.tgsteps a,.tgnote a{color:var(--brand);font-weight:600;text-decoration:underline}
+.tgnote{font-size:13px;color:var(--muted);margin:6px 0}
+/* excel import */
+.impbox{display:grid;gap:10px}
+.imp-step{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.imp-n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:14px;display:grid;place-items:center}
+.promptbox{width:100%;height:170px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:13px;line-height:1.75;resize:vertical}
+.impbox .btn{width:100%}
+.impbox .btn.sm{width:auto;justify-self:start}
+.imp-sum{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.imp-list{max-height:min(46vh,340px);overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.imp-r{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:8px 11px;border-bottom:1px solid var(--line);font-size:14px}
+.imp-r:last-child{border-bottom:0}
+.imp-r .e{direction:ltr;text-align:left;font-weight:700;font-family:'Plus Jakarta Sans','IBM Plex Sans Arabic',sans-serif}
+.imp-r .e small{font-weight:400;font-style:italic;color:var(--muted);margin-inline-start:4px}
+.imp-r .x{grid-column:1/-1;direction:ltr;text-align:left;color:var(--muted);font-size:13px}
+.imp-r.dup{opacity:.45;text-decoration:line-through}
+.imp-r.noar .a{color:#B45309}
+/* auth */
+.auth{max-width:410px;margin:0 auto;padding:9vh 16px;text-align:center;animation:rise .5s var(--ease)}
+.auth .card{padding:28px 22px}
+.auth h1{margin:6px 0 2px;font-size:28px;font-weight:700}
+.logo{width:68px;height:68px;margin:0 auto 8px}
+.fld{display:block;text-align:start;margin:14px 0}
+.fld span{display:block;font-size:14px;font-weight:600;margin-bottom:5px;color:var(--muted)}
+.err{color:var(--bad);min-height:22px;font-size:14px;margin-top:8px}
+/* modal + toast */
+.ov{position:fixed;inset:0;background:rgba(5,16,18,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:50;animation:fade .2s}
+.sheet{background:var(--card);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;box-shadow:var(--up);animation:slideUp .28s var(--ease)}
+.sheet h3{margin:0 0 12px;font-size:18px}
+.sheet .list{display:grid;gap:8px}
+@keyframes fade{from{opacity:0}}
+@keyframes slideUp{from{transform:translateY(60px);opacity:0}}
+@media(min-width:600px){.ov{align-items:center}.sheet{border-radius:24px}}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,30px) scale(.96);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:60;max-width:90vw;font-size:14px;font-weight:600;box-shadow:var(--up)}
+#toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#toast.bad{background:var(--bad);color:#fff}
+button,a,summary,label,select{touch-action:manipulation}
+.wrow{content-visibility:auto;contain-intrinsic-size:auto 230px}
+@media(min-width:760px){.wrow{contain-intrinsic-size:auto 62px}}
+#upd{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:70;border:0;border-radius:99px;padding:11px 20px;background:var(--hl);color:#3A2E00;font-weight:700;box-shadow:var(--up);animation:slideUp .28s var(--ease)}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+/* كلماتي الغلط */
+.mxbar{margin-bottom:14px}
+.mxlist{list-style:none;margin:0;padding:2px 16px 8px}
+.mxl{display:flex;align-items:center;gap:10px;direction:ltr;margin:16px 0 2px;font:800 14px 'Plus Jakarta Sans',sans-serif;color:var(--brand)}
+.mxl::after{content:'';flex:1;height:1px;background:var(--line)}
+.mxw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;align-items:center;gap:8px;direction:ltr;padding:11px 0;border-bottom:1px solid var(--line)}
+.mxw:last-child{border-bottom:0}
+.mxe{font:700 16px/1.35 Inter,'IBM Plex Sans Arabic',sans-serif;overflow-wrap:anywhere}
+.mxe small{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
+.mxa{direction:rtl;text-align:right;line-height:1.5}
+.mxn{font:700 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--badbg);color:var(--bad)}
+.mxx{width:32px;height:32px;border:0;border-radius:10px;background:none;color:var(--muted);display:grid;place-items:center}
+.mxx .ic{width:16px;height:16px}.mxx:hover{background:var(--chip);color:var(--bad)}
+.mxq{font-size:clamp(26px,7vw,36px);margin:10px 0 4px}
+.mxopts{display:grid;gap:10px;margin-top:16px}.mxo{font-size:18px}
+.mxo.ok,.mxfb.ok{background:var(--okbg);color:var(--okink)}.mxo.bad,.mxfb.bad{background:var(--badbg);color:var(--bad)}
+.mxfb{margin-top:14px;padding:10px;border-radius:12px;font-weight:600}
+#mxsheet{display:none}
+@page{size:A4;margin:0}
+@media print{
+html,body{background:#fff!important;margin:0!important}
+body>*:not(#mxsheet){display:none!important}
+#mxsheet{display:block;padding:0 12mm;color:#0E2429;background:#fff;font:10.5pt/1.45 'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#mxsheet .bd{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;margin:12mm 0 5mm;padding:7mm 8mm 6mm;background:#0F766E;color:#fff;border-radius:2.5mm;border-bottom:1.6mm solid #FFD43B}
+#mxsheet h1{margin:0;font-size:22pt;line-height:1.25;font-weight:700}
+#mxsheet .bd p{margin:1mm 0 0;font-size:10pt;opacity:.92}
+#mxsheet .m{text-align:left;font-size:9.5pt;line-height:1.5}
+#mxsheet .m b{display:block;font:800 22pt/1.1 'Plus Jakarta Sans',Inter,sans-serif}
+#mxsheet table{width:100%;border-collapse:collapse;margin-top:-12mm}
+#mxsheet thead{display:table-header-group}#mxsheet tfoot{display:table-footer-group}#mxsheet tr{break-inside:avoid}
+#mxsheet .sp td{height:12mm;padding:0;border:0}#mxsheet .sb td{height:14mm;padding:0;border:0}
+#mxsheet th{padding:2mm 3mm;background:#E6EDEE;color:#0E2429;font:700 8.5pt 'IBM Plex Sans Arabic','Segoe UI',sans-serif;text-align:left;border-bottom:.4mm solid #0F766E}
+#mxsheet td{padding:1.8mm 3mm;border-bottom:.2mm solid #DAE4E5;vertical-align:baseline}
+#mxsheet tr.gs td{border-top:.5mm solid #0F766E}
+#mxsheet td.L{width:11mm;padding-right:0;color:#0F766E;font:800 13pt 'Plus Jakarta Sans',Inter,sans-serif}
+#mxsheet td.e{width:40%;text-align:left;font:600 10.5pt Inter,sans-serif}
+#mxsheet td.e i{margin-left:2mm;font:400 8.5pt Inter,sans-serif;color:#5A6F76}
+#mxsheet .a,#mxsheet th.a{text-align:right}#mxsheet td.a{font-size:11pt}
+#mxsheet .c,#mxsheet th.c{width:15mm;text-align:center}#mxsheet td.c{color:#5A6F76;font:600 9.5pt Inter,sans-serif}
+}
+</style>
+<style id="pro">
+/* ===== Professional restyle: flat surfaces, hairline borders, one accent ===== */
+:root{--bg:#F6F7F9;--card:#fff;--ink:#14181F;--muted:#5C6675;--line:#E1E5EB;--chip:#EEF1F4;--brand:#0F6A63;--ok:#177245;--okbg:#E7F4EC;--okink:#14532D;--bad:#B42318;--badbg:#FCEBEA;--sh:0 1px 2px rgba(16,24,40,.05);--up:0 4px 14px -6px rgba(16,24,40,.14);--r:10px;--ease:cubic-bezier(.3,.7,.3,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#0E1116;--card:#151A21;--ink:#E7EAEF;--muted:#939DAC;--line:#262D38;--chip:#1D232C;--brand:#3DB5A6;--brand-ink:#06201D;--okbg:#10291C;--okink:#8EDDA9;--badbg:#341719;--bad:#F08A84;--sh:none;--up:0 6px 18px -8px rgba(0,0,0,.6)}.badge.warn{background:#3A2C0B;color:#F2C879}}
+body{font-size:15.5px}
+@keyframes rise{from{opacity:0}}
+.bar,.bar.big,.nmeta .bar{border-radius:3px}.bar{height:6px}.bar.big{height:8px}
+.bar i{background:var(--brand);border-radius:3px}
+/* type */
+.en,.qen,.ring b,.code,.pic.ph,.cover,.imp-r .e{font-family:'Inter','IBM Plex Sans Arabic','Segoe UI',system-ui,sans-serif}
+/* surfaces */
+.card{border-radius:var(--r);box-shadow:var(--sh)}
+.btn{border-radius:8px;box-shadow:none;padding:10px 16px}
+.btn.sm{border-radius:7px}
+.icon-btn{border-radius:8px}
+.btn:active,.icon-btn:active,.opt:active,.course:active{transform:none;opacity:.85}
+@media(hover:hover){.btn:hover{filter:brightness(.95)}.icon-btn:hover{border-color:var(--muted)}}
+.chip{border-radius:6px;padding:4px 12px}
+.badge{border-radius:5px;padding:1px 8px}.kind{border-radius:4px}
+.tabs{background:transparent;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.tab{border-radius:7px;padding:8px}.tab.on{background:var(--chip);box-shadow:none}
+/* courses */
+.grid{gap:12px}
+.course{border-radius:var(--r)}
+@media(hover:hover){.course:hover{transform:none;box-shadow:var(--sh);border-color:color-mix(in srgb,var(--brand) 50%,var(--line))}}
+.cover{background:var(--chip);color:var(--brand);font-size:34px;font-weight:600;aspect-ratio:16/9;border-bottom:1px solid var(--line)}
+.cbody{padding:12px 14px 14px}.cbody h3{font-size:15px;font-weight:600}
+.card.add{border:1px dashed var(--line);min-height:150px}
+.nrow{border-radius:8px;box-shadow:none;padding:9px 10px}
+.nrow[style*="--d:0"]{border-inline-start:3px solid var(--brand)}
+.chev{border-radius:6px}
+/* study card: keep the flip, drop the stacked-deck theatrics */
+.stage{perspective:1600px;margin-bottom:20px}
+.stage::before,.stage::after{display:none}
+.scard{height:clamp(400px,64vh,480px);transition:transform .45s var(--ease)}
+@keyframes inN{from{opacity:0}}@keyframes inP{from{opacity:0}}
+.face{border-radius:12px;box-shadow:var(--sh);gap:10px}
+.face.bk{background:var(--card);border-top:3px solid var(--brand)}
+.pic{border-radius:8px;box-shadow:none;border:1px solid var(--line)}
+.pic.ph{background:var(--chip);font-size:56px;font-weight:600;color:var(--brand)}
+.en{background:none;font-weight:600;font-size:clamp(28px,8vw,40px);padding:0}
+.ar,.qar{font-weight:600}.qen{font-weight:600}
+.audio{width:40px;height:40px;border-radius:8px;box-shadow:none}
+.deckhead{font-weight:500}
+.nav2 .btn{padding:12px;font-size:16px}
+/* quiz */
+.opt{border-radius:8px;font-size:17px;padding:13px}
+@media(hover:hover){.opt:not(:disabled):hover{transform:none;box-shadow:none;background:var(--chip)}}
+.opt.ok,.opt.bad{animation:none}
+.tin{border-radius:8px;font-size:18px;border-width:1px}
+.fb,.okbox,.imp-list,.irow,.srcimg,.code{border-radius:8px}
+.segrow span{border-radius:8px;border-width:1px}
+.segrow input:checked+span{background:color-mix(in srgb,var(--brand) 9%,var(--card));font-weight:600}
+.ring{width:140px;height:140px}.ring::after{inset:10px}.ring b{font-size:30px;font-weight:600}
+.code{font-weight:600;font-size:30px;letter-spacing:6px}
+/* forms & lists */
+.addgrid input,.bulk textarea,.fld input,.wcell input,.irow input,.promptbox{border-radius:8px;border-width:1px}
+.wrow{border-radius:10px;box-shadow:none;padding:11px}
+.thumb{border-radius:6px}.pthumb{border-radius:8px;border-width:1px}.pthumb:hover{transform:none}
+.auth{animation:none}.auth .card{padding:26px 22px}.auth h1{font-size:24px;font-weight:600}.logo{width:56px;height:56px}
+/* overlays */
+.ov{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(10,14,20,.5)}
+.sheet{border-radius:14px 14px 0 0;box-shadow:var(--up)}
+@media(min-width:600px){.sheet{border-radius:12px}}
+#toast{border-radius:8px;font-weight:500}
+#upd{border-radius:8px;background:var(--brand);color:var(--brand-ink);font-weight:600}
+/* generated artwork: titles on professional backgrounds (no AI, no uploads) */
+.gen{position:relative;container-type:inline-size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(150deg,var(--a),var(--b))}
+.gen::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background:repeating-linear-gradient(135deg,var(--c) 0 1px,transparent 1px 13px)}
+.gen.p1::before{background:linear-gradient(var(--c) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,var(--c) 1px,transparent 1px) 0 0/20px 20px}
+.gen.p2::before{opacity:.16;background:repeating-radial-gradient(circle at 100% 0,transparent 0 11%,var(--c) 11% 11.5%)}
+.gen.p3::before{opacity:.2;background:radial-gradient(var(--c) 1.1px,transparent 1.5px) 0 0/15px 15px}
+.gen::after{content:"";position:absolute;inset:3.2cqw;border:1px solid color-mix(in srgb,var(--c) 38%,transparent);pointer-events:none}
+.gen span{max-width:86%;font-weight:600;line-height:1.28;letter-spacing:-.01em;font-size:calc(min(15cqw,130cqw/var(--n)) * var(--k,1));text-wrap:balance;overflow-wrap:normal;word-break:normal;hyphens:none}
+.gen span[dir=ltr]{font-family:'Inter','IBM Plex Sans Arabic',system-ui,sans-serif}
+.gen small{font-size:max(11px,4.2cqw);font-weight:500;color:var(--c);letter-spacing:.04em}
+.cover .gen{position:absolute;inset:0}
+.pic.gen{width:min(440px,92%);aspect-ratio:3/2;flex:none}
+/* word search */
+.srch{position:relative;margin:14px 0 4px}
+.srch .ic{position:absolute;right:13px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--muted);pointer-events:none}
+.srch input{width:100%;padding:11px 40px 11px 84px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s}
+.srch input:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch .small{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-variant-numeric:tabular-nums}
+/* delete-picture controls */
+.tw{position:relative}
+.thx{position:absolute;top:-7px;inset-inline-end:-7px;z-index:2;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center;padding:0;box-shadow:var(--sh)}
+.thx .ic{width:12px;height:12px;stroke-width:2.6}
+.thx::after{content:"";position:absolute;inset:-9px}
+.pdel{position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);display:grid;place-items:center}
+.pdel .ic{width:19px;height:19px}
+.scard.flipped~.pdel{display:none}
+@media(hover:hover){.thx:hover,.pdel:hover{color:var(--bad);border-color:var(--bad)}}
+/* selection bar, sentence quiz, example translation */
+.selbar{position:sticky;bottom:10px;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--up)}
+.selbar[hidden]{display:none}
+.selbar b{font-variant-numeric:tabular-nums}.selbar .grow{flex:1}
+.btn.danger{background:var(--bad);color:#fff}
+.btn.ghost.danger{background:transparent;color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 40%,var(--line))}
+.wrow.is-sel{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 6%,var(--card))}
+.wdone .selbox{width:22px;height:22px;accent-color:var(--brand)}
+.exar{color:var(--muted);font-size:16px;line-height:1.7;margin-top:2px;max-width:520px}
+.wex .exar-in{margin-top:6px}
+.qsent{font-size:clamp(19px,5vw,24px);font-weight:500;line-height:1.75;text-align:center;margin:4px 0 8px}
+.qsent .blank{display:inline-block;min-width:3.4em;height:1em;border-bottom:2px solid var(--brand);margin:0 .2em;vertical-align:-.1em}
+.qsent mark.cz{background:color-mix(in srgb,var(--brand) 14%,transparent);color:var(--brand);font-weight:600;padding:0 .2em;border-radius:4px}
+.qtr{color:var(--muted);font-size:15px;line-height:1.7;text-align:center;margin-bottom:8px}
+.qmean{text-align:center;color:var(--muted);margin:4px 0 8px}
+.qbox.rev{border-style:dashed}
+/* quiz split screen: question | navigator, no page scroll */
+html:has(.qsplit),html:has(.qsplit) body{overflow:hidden}
+.qsplit{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:calc(100dvh - 190px);min-height:0}
+.qpane{min-height:0;overflow:auto;display:flex;flex-direction:column}
+.qpane .qbox{flex:1;min-height:0;display:flex;flex-wrap:wrap;align-content:flex-start;align-content:safe center;justify-content:center;gap:8px;padding:14px}
+.qpane .qbox>*{flex:0 0 100%;margin-top:0;margin-bottom:0}
+.qpane .qbox>.chip{flex:0 0 auto}
+.qpane .qbox>.fb{flex:1 1 0;min-width:0}
+.qpane .qbox>.btn[data-act="next-q"]{flex:0 0 auto;width:auto;padding-inline:20px}
+.qnavp{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:12px}
+.qstats{display:flex;flex-wrap:wrap;gap:6px}
+.qst{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.qst small{font-size:12px;color:var(--muted);line-height:1.3}
+.qst b{min-width:24px;text-align:center;padding:0 7px;border-radius:5px;background:var(--chip);font-variant-numeric:tabular-nums}
+.qst b.y{background:#F2C94C;color:#4A3600}.qst b.r{background:var(--bad);color:#fff}.qst b.b{background:var(--brand);color:var(--brand-ink,#fff)}
+.qnavp .qgrid{flex:1;min-height:0;overflow:auto;align-content:flex-start;margin:0;padding:3px}
+.qnavp .row{margin-top:0}
+.qgrid{display:flex;flex-wrap:wrap;gap:6px}
+.qn{min-width:38px;height:34px;padding:0 6px;border-radius:7px;border:0;background:var(--chip);color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.qn.bad{background:var(--bad);color:#fff}.qn.ok{background:var(--brand);color:var(--brand-ink,#fff)}
+.qn.cur{outline:2px solid var(--ink);outline-offset:1px}
+.qnavp .row .btn:disabled{opacity:.45}
+@media(max-width:699px){
+.qsplit{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.qsplit .qhead{margin-bottom:3px}.qsplit .bar{margin-bottom:5px!important}
+.qpane .qbox{padding:8px;gap:6px}
+.qsplit .opts{gap:5px}.qsplit .opt{padding:7px 12px;font-size:15.5px}
+.qsplit .qen,.qsplit .qar{font-size:22px;line-height:1.25}
+.qsplit .fb{padding:6px 10px;font-size:14px}.qsplit .btn{padding:8px 12px}
+.qnavp{padding:8px;gap:6px}.qn{min-width:34px;height:29px}.qgrid{gap:5px}
+.qst{padding:2px 6px}.qst small{font-size:11.5px}
+.qsplit .qen,.qsplit .qar,.qsplit .pos,.qsplit .chip{flex:0 0 auto}
+.qsplit .qen,.qsplit .qar{max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:699px) and (max-height:700px){
+.qsplit .pos{display:none}.qsplit .opt{padding:5px 10px;font-size:15px}.qsplit .qen,.qsplit .qar{font-size:20px}
+.qsplit .qhead{font-size:13px}.qnavp{gap:5px}.qn{min-width:30px;height:26px}.qst small{font-size:11px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<input type="file" id="picfile" accept="image/*" hidden>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+/* ============ config: publishable key only (never the service_role key) ============ */
+const SUPABASE_URL = 'https://uykkuglnjglxkptiryfl.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_9CzlFHcY_BXWsukr4Bbdzw_VZALLKz8';
+
+/* ---- icons + logo mark ---- */
+const IC = {
+  back:'<path d="M5 12h14M13 6l6 6-6 6"/>', next:'<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  down:'<path d="m6 9 6 6 6-6"/>', left:'<path d="m15 18-6-6 6-6"/>',
+  vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/>',
+  inbox:'<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/>',
+  bot:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v2M15 13v2"/>',
+  out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>', check:'<path d="m5 12 5 5L20 7"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  more:'<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>',
+  image:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L5 21"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  x:'<path d="M18 6 6 18M6 6l12 12"/>',
+  down2:'<path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/>', refresh:'<path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/>',
+  shuffle:'<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>',
+  up:'<path d="M12 15V3m-5 5 5-5 5 5M4 21h16"/>', copy:'<rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>'
+};
+const ic = n => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+const MARK = '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0F766E"/><rect x="11" y="10" width="26" height="28" rx="5" fill="#fff"/><rect x="15" y="26" width="18" height="7" rx="2" fill="#FFD43B"/><rect x="15" y="16" width="12" height="3.5" rx="1.75" fill="#0F766E"/></svg>';
+
+/* ---- speed: cache-first rendering, warm-up; keyboard language hints ---- */
+const ck = k => 'c:' + (S.user ? S.user.id : '') + ':' + k;
+async function swr(key, tok, load, paint, loading, skip) {
+  key = ck(key); let hit = skip ? null : lsGet(key, null);
+  if (hit) { try { paint(hit); } catch (e) { hit = null; if (loading) loading(); } } else if (loading) loading();
+  const d = await load(); if (tok !== S.nav) return;
+  if (JSON.stringify(d) !== JSON.stringify(hit)) { lsSet(key, d); paint(d); }
+}
+let pt; function persistLesson() { clearTimeout(pt); pt = setTimeout(() => { const L = S.lesson; if (L) lsSet(ck('lesson:' + L.sec.id), { sec: L.sec, words: L.words, path: L.path }); }, 400); }
+const warmed = new Set();
+function warm(w) {
+  if (!w || warmed.has(w.id)) return; warmed.add(w.id);
+  if (w.image_path) new Image().src = imgUrl(w.image_path);
+  if (w.audio_path) { const a = new Audio(); a.preload = 'auto'; a.src = pubUrl('word-audio', w.audio_path); S.aud.set(w.id, a); }
+}
+const ENA = 'lang="en" dir="ltr" inputmode="text" autocapitalize="none" autocorrect="off" spellcheck="false"', ARA = 'lang="ar" dir="rtl" autocorrect="off" spellcheck="false"';
+document.addEventListener('keydown', e => { const t = e.target; if (e.key === 'Enter' && t.matches && t.matches('.addgrid [name=en],.addgrid [name=pos]')) { e.preventDefault(); t.form.elements.ar.focus(); } });
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.addbox') && e.target.open) e.target.querySelector('[name=en]').focus(); }, true);
+
+/* ============ helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const must = r => { if (r.error) throw r.error; return r.data; };
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const creditPlain = c => String(c ?? '').replace(/\s*\(\s*https?:\/\/[^)]*\)/gi, '').replace(/https?:\/\/\S+/gi, '').trim(); // picture credit without its link
+const orNull = v => { v = String(v ?? '').trim(); return v || null; };
+const ERR_AR = { 'Invalid login credentials': 'البريد أو كلمة المرور غير صحيحة', 'User already registered': 'الحساب موجود بالفعل، جرّب تسجيل الدخول', 'Email not confirmed': 'أكّد بريدك الإلكتروني أولاً' };
+const friendlyErr = e => ERR_AR[e?.message] || e?.message || 'حصل خطأ غير متوقع';
+let tt; function toast(msg, kind = '') { const t = $('#toast'); t.textContent = msg; t.className = 'show ' + kind; clearTimeout(tt); tt = setTimeout(() => t.className = '', 2600); }
+async function fetchAll(make) { const size = 1000; let out = [], from = 0; for (;;) { const d = must(await make(from, from + size - 1)); out = out.concat(d); if (d.length < size) return out; from += size; } }
+
+if (SUPABASE_KEY.startsWith('PASTE')) {
+  document.getElementById('app').innerHTML = '<main class="auth"><div class="card pad"><h2>الإعداد ناقص</h2><p class="muted">افتح index.html وضع الـ publishable key الخاص بمشروع Supabase مكان PASTE_PUBLISHABLE_KEY_HERE.</p></div></main>';
+  throw new Error('Missing Supabase key');
+}
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const pubUrl = (bucket, path) => sb.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+const coverUrl = p => pubUrl('covers', p), imgUrl = p => pubUrl('word-images', p);
+
+const S = { user: null, nav: 0, view: '', lesson: null, course: null, tree: null, study: null, test: null, pool: [], poolFor: null,
+            pref: lsGet('pref', { rate: 1, accent: 'en-US' }), cfilter: 'all', wfilter: 'all', picFor: null, modalCancel: null, inbox: null, blobs: new Map(), audio: null, aud: new Map(), drafts: 0 };
+
+/* ---- text normalisation for typed answers ---- */
+const normAr = s => String(s ?? '').replace(/[\u064B-\u065F\u0670\u0640]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\u0621-\u064A0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const enKey = s => String(s ?? '').toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' -]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(to|a|an|the) /, '');
+
+/* ---- images ---- */
+async function resizeImage(file, max = 800, quality = .76, crop = true) {
+  const bmp = await createImageBitmap(file);
+  let sx = 0, sy = 0, sw = bmp.width, sh = bmp.height, W, H;
+  if (crop) {
+    // word pictures: landscape 3:2 centre-crop (like ChatGPT images), then compress as JPEG
+    sh = Math.round(sw * 2 / 3); if (sh > bmp.height) { sh = bmp.height; sw = Math.round(sh * 3 / 2); }
+    sx = Math.round((bmp.width - sw) / 2); sy = Math.round((bmp.height - sh) / 2); W = Math.min(max, sw); H = Math.round(W * 2 / 3);
+  } else {
+    // covers: never crop — keep the whole picture, only scale the long side down to `max`
+    const k = Math.min(1, max / Math.max(bmp.width, bmp.height)); W = Math.max(1, Math.round(bmp.width * k)); H = Math.max(1, Math.round(bmp.height * k));
+  }
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.imageSmoothingQuality = 'high'; g.drawImage(bmp, sx, sy, sw, sh, 0, 0, W, H);
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', quality));
+  if (!blob) throw new Error('تعذّر معالجة الصورة');
+  return blob;
+}
+async function uploadImage(bucket, file, max, prefix = '', crop = true) {
+  const blob = await resizeImage(file, max, .76, crop);
+  const path = `${S.user.id}/${prefix}${crypto.randomUUID()}.jpg`;
+  const { error } = await sb.storage.from(bucket).upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+  if (error) throw error;
+  return path;
+}
+
+/* ---- speech ---- */
+function pickVoice(lang) { const vs = speechSynthesis.getVoices(); return vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith('en')); }
+function speak(text) {
+  if (!text) return;
+  if (!('speechSynthesis' in window)) return toast('المتصفح لا يدعم النطق', 'bad');
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = S.pref.accent; u.rate = S.pref.rate;
+  const v = pickVoice(S.pref.accent); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+
+/* ---- modal / sheet ---- */
+function modal(html) { $('#modal-root').innerHTML = `<div class="ov"><div class="sheet" role="dialog">${html}</div></div>`; }
+function closeModal() { $('#modal-root').innerHTML = ''; const c = S.modalCancel; S.modalCancel = null; if (c) c(); }
+function formModal({ title, fields, submit = 'حفظ' }) {
+  return new Promise(res => {
+    modal(`<h3>${esc(title)}</h3><form id="mf">${fields.map(f => `<label class="fld"><span>${esc(f.label)}</span>${f.type === 'file' ? `<input type="file" name="${f.name}" accept="image/*" ${f.required ? 'required' : ''}>` : `<input name="${f.name}" value="${esc(f.value || '')}" ${f.required ? 'required' : ''} ${f.dir ? `dir="${f.dir}"` : ''}>`}</label>`).join('')}<div class="row"><button type="button" class="btn ghost" data-act="cancel">إلغاء</button><button class="btn">${esc(submit)}</button></div></form>`);
+    S.modalCancel = () => res(null);
+    $('#mf').onsubmit = e => { e.preventDefault(); const fd = new FormData(e.target); S.modalCancel = null; closeModal(); res(fd); };
+    const first = $('#mf input'); if (first && first.type !== 'file') first.focus();
+  });
+}
+function sheet(title, items) {
+  return new Promise(res => {
+    modal(`<h3>${esc(title)}</h3><div class="list">${items.map((it, i) => `<button class="btn ${it.danger ? 'danger' : 'ghost'}" data-sheet="${i}">${esc(it.label)}</button>`).join('')}</div>`);
+    S.sheetItems = items; S.modalCancel = () => res(null); S.sheetRes = res;
+  });
+}
+
+/* ---- layout ---- */
+const loadingHtml = '<div class="sk"><i></i><i></i><i></i></div>';
+function shell({ title, back, right = '', body, sub = '', hero = '' }) {
+  const fresh = location.hash !== S.lastHash ? 'fresh' : ''; S.lastHash = location.hash;
+  $('#app').innerHTML = `<header class="top ${hero ? 'has-hero' : ''}"><div class="top-in">${back ? `<a class="icon-btn" href="${back}" aria-label="رجوع">${ic('back')}</a>` : `<span class="logo-sm">${MARK}</span>`}<div class="ttl"><h1>${esc(title)}</h1>${sub ? `<div class="small muted">${sub}</div>` : ''}</div>${right}</div>${hero}</header><main class="wrap ${fresh}">${body}</main>`;
+}
+/* generated artwork (code only, no AI): the title on a professional background, auto-fitted */
+const GEN_PAL = [['#0F4C5C','#0A3640','#8FDCCD'],['#1E3A5F','#122640','#A5C0E8'],['#2F3A66','#1C2447','#B3BCF2'],['#1F4D3A','#133124','#A4DDBC'],['#4A2C5A','#2F1B3B','#D8BBE8'],['#2B323B','#181D23','#BCC6D2'],['#5A2430','#3A141D','#E8B5BE'],['#5A4326','#3A2A15','#E6CB98']];
+function genArt(text, cls, sub) {
+  const t = String(text ?? '').trim() || '?', k = enKey(t) || t; let h = 2166136261;
+  for (const ch of k) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } h >>>= 0;
+  const p = GEN_PAL[h % GEN_PAL.length], n = Math.max(3, ...t.split(/\s+/).map(x => x.length), Math.ceil(t.length / 2) + 1);
+  return `<div class="gen p${(h >>> 3) % 4} ${cls || ''}" style="--a:${p[0]};--b:${p[1]};--c:${p[2]};--n:${n}" role="img" aria-label="${esc(t)}"><span dir="${/[\u0600-\u06FF]/.test(t) ? 'rtl' : 'ltr'}">${esc(t)}</span>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+}
+/* ---- words.example_ar may not exist yet: save without it and tell the user ---- */
+async function insWords(rows, single) {
+  const strip = r => { const { example_ar, ...o } = r; return o; };
+  const run = rs => { const q = sb.from('words').insert(rs).select(); return single ? q.single() : q; };
+  let r = await run(rows);
+  if (r.error && /example_ar/i.test(r.error.message || '')) { r = await run(single ? strip(rows) : rows.map(strip)); if (!r.error) toast('اتحفظت من غير ترجمة المثال — ضيف عمود example_ar في Supabase', 'bad'); }
+  return must(r);
+}
+/* ---- offline sentence quiz: blank the word inside its saved example sentence ---- */
+const headOf = en => { const [h0 = '', ...r] = String(en ?? '').split('/')[0].replace(/\(.*?\)/g, ' ').replace(/^\s*to\s+/i, '').trim().toLowerCase().split(/\s+/); return { h0, tail: r.length ? ' ' + r.join(' ') : '' }; };
+function wForms(h) {
+  const e = /e$/.test(h), y = /[^aeiou]y$/.test(h), d = /[^aeiou][aeiou][^aeiouwxy]$/.test(h) && h.length < 6, b = h.slice(0, -1);
+  return [[h, 0], [y ? b + 'ies' : /(s|x|z|ch|sh|o)$/.test(h) ? h + 'es' : h + 's', 1], [y ? b + 'ied' : e ? h + 'd' : h + 'ed', 2], [e && !/ee$/.test(h) ? b + 'ing' : h + 'ing', 3], ...(d ? [[h + h.slice(-1) + 'ed', 2], [h + h.slice(-1) + 'ing', 3]] : [])];
+}
+const inflect = (h, k) => (wForms(h).find(f => f[1] === k) || [h])[0];
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function clozeOf(w) {
+  const s = w && w.example_en, { h0, tail } = headOf(w && w.en); if (!s || !h0) return null;
+  for (const [f, k] of wForms(h0)) {
+    const m = new RegExp("(^|[^A-Za-z'’])(" + reEsc(f + tail).replace(/ /g, '\\s+') + ")(?![A-Za-z])", 'i').exec(s);
+    if (m) { const i = m.index + m[1].length; return { pre: s.slice(0, i), surface: m[2], post: s.slice(i + m[2].length), kind: k }; }
+  }
+  return null;
+}
+function makeSentOptions(w, cz) {
+  const seen = new Set([enKey(cz.surface)]), cap = /^[A-Z]/.test(cz.surface), nw = x => x.trim().split(/\s+/).length, cands = [];
+  for (const p of shuffle([...S.lesson.words, ...(S.pool || [])]).slice(0, 250)) {
+    if (p.id === w.id || !p.en) continue; const { h0, tail } = headOf(p.en); if (!h0) continue;
+    let x = inflect(h0, cz.kind) + tail; if (cap) x = x[0].toUpperCase() + x.slice(1);
+    const k = enKey(x); if (!k || seen.has(k)) continue; seen.add(k); cands.push(x);
+  }
+  cands.sort((a, b) => Math.abs(nw(a) - nw(cz.surface)) - Math.abs(nw(b) - nw(cz.surface)));
+  return shuffle([{ text: cz.surface, correct: true }, ...cands.slice(0, 3).map(text => ({ text }))]);
+}
+function sentPrompt(q, done) {
+  const c = q.cz, w = q.w;
+  return `<div class="qsent" dir="ltr">${esc(c.pre)}${done ? `<mark class="cz">${esc(c.surface)}</mark>` : '<span class="blank"></span>'}${esc(c.post)}</div>${w.example_ar ? `<div class="qtr">${esc(w.example_ar)}</div>` : ''}${done ? `<div class="qmean"><b dir="ltr">${esc(w.en)}</b>${w.ar ? ' — ' + esc(w.ar) : ''}</div><button class="chip" data-act="speak-q">${ic('vol')} نطق الجملة</button>` : ''}`;
+}
+/* fit generated-art text inside its picture: shrink until the longest word and every line fit */
+function fitGen(g) {
+  const s = g.firstElementChild; if (!s || !g.clientWidth) return;
+  let k = 1; g.style.setProperty('--k', 1);
+  for (let i = 0; i < 14 && k > .25 && (s.scrollWidth > s.clientWidth + 1 || s.offsetHeight > g.clientHeight * .6); i++) { k *= .92; g.style.setProperty('--k', k.toFixed(3)); }
+}
+if (window.ResizeObserver) {
+  const genRO = new ResizeObserver(es => es.forEach(e => fitGen(e.target)));
+  const seeGen = n => { if (n.nodeType === 1) (n.matches('.gen') ? [n] : [...n.querySelectorAll('.gen')]).forEach(g => genRO.observe(g)); };
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(seeGen))).observe(document.documentElement, { childList: true, subtree: true });
+  document.querySelectorAll('.gen').forEach(g => genRO.observe(g));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => document.querySelectorAll('.gen').forEach(fitGen));
+}
+const chip = (v, l, cur, act) => `<button class="chip ${v === cur ? 'on' : ''}" data-act="${act}" data-v="${v}">${l}</button>`;
+const pctOf = (d, t) => t ? Math.round(d / t * 100) : 0;
+
+/* ============ auth ============ */
+function renderAuth(msg = '') {
+  $('#app').innerHTML = `<main class="auth"><div class="card pad"><div class="logo">${MARK}</div><h1>مفرداتي</h1><p class="muted">سجّل دخولك لمتابعة المذاكرة</p>
+  <form data-form="auth"><label class="fld"><span>البريد الإلكتروني</span><input name="email" type="email" dir="ltr" autocomplete="email" required></label>
+  <label class="fld"><span>كلمة المرور</span><input name="password" type="password" dir="ltr" autocomplete="current-password" minlength="6" required></label>
+  <div class="err">${esc(msg)}</div>
+  <button class="btn wide" name="mode" value="in">دخول</button>
+  <button class="btn ghost wide" name="mode" value="up">إنشاء حساب جديد</button></form></div></main>`;
+}
+
+/* ============ router ============ */
+function parseRoute() { const p = location.hash.replace(/^#\/?/, '').split('/'); return { name: p[0] || 'home', a: p[1], b: p[2] }; }
+async function route() {
+  if (!S.user) { S.view = ''; return renderAuth(); }
+  const r = parseRoute();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  try {
+    if (r.name === 'lesson' && S.view === 'lesson' && S.lesson && S.lesson.sec.id === r.a) { S.lesson.tab = r.b || 'study'; return drawLesson(); }
+    if (r.name === 'course') await viewCourse(r.a);
+    else if (r.name === 'lesson') await viewLesson(r.a, r.b || 'study');
+    else if (r.name === 'inbox') await viewInbox();
+    else if (r.name === 'mistakes') await viewMistakes(r.a);
+    else await viewHome();
+  } catch (e) {
+    console.error(e);
+    shell({ title: 'خطأ', back: '#/', body: `<div class="card pad center"><p>${esc(friendlyErr(e))}</p><button class="btn" onclick="location.reload()">إعادة المحاولة</button></div>` });
+  }
+}
+window.addEventListener('hashchange', route);
+
+/* ============ home ============ */
+async function viewHome() {
+  const tok = ++S.nav; S.view = 'home';
+  const paint = ([courses, counts, drafts]) => {
+    if (tok !== S.nav) return; S.drafts = drafts;
+    const prog = {}; counts.forEach(c => { const p = prog[c.course_id] || (prog[c.course_id] = { t: 0, d: 0 }); p.t += c.total; p.d += c.done_count; });
+    const cards = courses.map(c => {
+      const p = prog[c.id] || { t: 0, d: 0 }, pc = pctOf(p.d, p.t);
+      return `<a class="card course" href="#/course/${esc(c.id)}"><div class="cover">${c.cover_path ? `<img class="cbg" src="${esc(coverUrl(c.cover_path))}" alt="" loading="lazy"><img class="cfg" src="${esc(coverUrl(c.cover_path))}" alt="" loading="lazy">` : genArt(c.title, 'cv')}</div>
+      <div class="cbody"><h3>${esc(c.title)}</h3><div class="bar"><i style="width:${pc}%"></i></div><div class="small muted">${p.d} / ${p.t} كلمة · ${pc}%</div></div></a>`;
+    }).join('');
+    shell({ title: 'مفرداتي', right: homeRight(), hero: homeHero(courses.length, prog),
+      body: `<div class="grid">${cards}<button class="card add" data-act="add-course"><div>${ic('plus')}<div>إضافة كورس</div></div></button></div>${courses.length ? '' : '<p class="muted center pad">ابدأ بإضافة أول كورس لك.</p>'}` });
+  };
+  await swr('home', tok, async () => {
+    const [courses, counts, d] = await Promise.all([
+      sb.from('courses').select('*').order('position').order('created_at').then(must),
+      fetchAll((a, b) => sb.from('section_word_counts').select('course_id,total,done_count').order('section_id').range(a, b)),
+      sb.from('words').select('id', { count: 'exact', head: true }).eq('status', 'draft')
+    ]);
+    return [courses, counts, d.count || 0];
+  }, paint, () => shell({ title: 'مفرداتي', right: homeRight(), body: loadingHtml }));
+}
+
+/* ============ course page ============ */
+function buildTree(sections, counts) {
+  const by = new Map(sections.map(s => [s.id, { ...s, children: [], ownTotal: 0, ownDone: 0, total: 0, doneCount: 0 }]));
+  counts.forEach(c => { const n = by.get(c.section_id); if (n) { n.ownTotal = c.total; n.ownDone = c.done_count; } });
+  const roots = [];
+  by.forEach(n => { if (n.parent_id && by.has(n.parent_id)) by.get(n.parent_id).children.push(n); else roots.push(n); });
+  const sortRec = a => { a.sort((x, y) => x.position - y.position || String(x.created_at).localeCompare(String(y.created_at))); a.forEach(n => sortRec(n.children)); };
+  sortRec(roots);
+  const sum = n => { n.total = n.ownTotal; n.doneCount = n.ownDone; n.children.forEach(c => { sum(c); n.total += c.total; n.doneCount += c.doneCount; }); };
+  roots.forEach(sum);
+  return { roots, by };
+}
+async function viewCourse(id) {
+  const again = S.view === 'course' && S.course && S.course.id === id, tok = ++S.nav; S.view = 'course';
+  await swr('course:' + id, tok, async () => {
+    const [course, secs, counts] = await Promise.all([
+      sb.from('courses').select('*').eq('id', id).maybeSingle().then(must),
+      fetchAll((a, b) => sb.from('sections').select('*').eq('course_id', id).order('created_at').range(a, b)),
+      fetchAll((a, b) => sb.from('section_word_counts').select('section_id,total,done_count').eq('course_id', id).order('section_id').range(a, b))
+    ]);
+    return [course, secs, counts];
+  }, ([course, secs, counts]) => {
+    if (tok !== S.nav) return;
+    if (!course) return shell({ title: 'غير موجود', back: '#/', body: '<p class="muted center pad">الكورس غير موجود.</p>' });
+    S.course = course; S.tree = buildTree(secs, counts); S.collapsed = new Set(lsGet('collapsed:' + id, [])); drawCourse();
+  }, again ? null : () => shell({ title: '…', back: '#/', body: loadingHtml }), again);
+}
+const saveCollapsed = () => lsSet('collapsed:' + S.course.id, [...S.collapsed]);
+const isDone = n => n.total > 0 && n.doneCount === n.total;
+function visible(n, f) { if (f === 'all') return true; if (n.children.length) return n.children.some(c => visible(c, f)); return f === 'done' ? isDone(n) : !isDone(n); }
+function renderNode(n, depth, f) {
+  if (!visible(n, f)) return '';
+  const pc = pctOf(n.doneCount, n.total), hasKids = n.children.length > 0, open = !S.collapsed.has(n.id);
+  const row = `<div class="nrow" style="--d:${depth}"><button class="chev ${hasKids ? '' : 'ghost'}" data-act="toggle" data-id="${esc(n.id)}" aria-label="طيّ/فتح">${hasKids ? ic(open ? 'down' : 'left') : '<i class="dotm"></i>'}</button>
+    <button class="ntitle" data-act="node-title" data-id="${esc(n.id)}">${esc(n.title)} <span class="kind">${n.kind === 'unit' ? 'وحدة' : 'درس'}</span></button>
+    <div class="nmeta"><span class="badge ${isDone(n) ? 'ok' : ''}">${isDone(n) ? 'مكتمل' : 'لم يكتمل'}</span><div class="bar"><i style="width:${pc}%"></i></div><span class="small muted">${n.doneCount}/${n.total}</span></div>
+    <button class="icon-btn" data-act="node-menu" data-id="${esc(n.id)}" aria-label="خيارات">${ic('more')}</button></div>`;
+  return row + (hasKids && open ? n.children.map(c => renderNode(c, depth + 1, f)).join('') : '');
+}
+function drawCourse() {
+  const y = window.scrollY, f = S.cfilter, { roots } = S.tree;
+  const tot = roots.reduce((a, n) => a + n.total, 0), dn = roots.reduce((a, n) => a + n.doneCount, 0), pc = pctOf(dn, tot);
+  const html = roots.map(n => renderNode(n, 0, f)).join('');
+  shell({ title: S.course.title, back: '#/', right: '<button class="icon-btn" data-act="course-menu" aria-label="خيارات الكورس">'+ic('more')+'</button>',
+    body: `<section class="card pad hero"><div class="bar big"><i style="width:${pc}%"></i></div><div class="small muted">${dn} / ${tot} كلمة مكتملة · ${pc}%</div></section>
+    <div class="toolbar"><div class="chips">${chip('all', 'الكل', f, 'cfilter')}${chip('notdone', 'لم يكتمل', f, 'cfilter')}${chip('done', 'مكتمل', f, 'cfilter')}</div><div class="grow"></div>
+    <button class="btn sm" data-act="add-root" data-kind="lesson">＋ درس</button></div>
+    <div class="tree">${html || `<p class="muted center pad">${roots.length ? 'لا توجد نتائج لهذا الفلتر.' : 'لسه مفيش وحدات. ابدأ بإضافة وحدة أو درس.'}</p>`}</div>` });
+  window.scrollTo(0, y);
+}
+async function nextPos(table, filters) {
+  let q = sb.from(table).select('position').order('position', { ascending: false }).limit(1);
+  for (const [k, v] of Object.entries(filters)) q = v === null ? q.is(k, null) : q.eq(k, v);
+  const d = must(await q); return d.length ? d[0].position + 1 : 0;
+}
+async function addSection(parent, kind) {
+  const fd = await formModal({ title: kind === 'unit' ? 'وحدة جديدة' : 'درس جديد', fields: [{ name: 'title', label: 'الاسم', required: true }], submit: 'إضافة' });
+  if (!fd) return; const title = String(fd.get('title')).trim(); if (!title) return;
+  const position = await nextPos('sections', { course_id: S.course.id, parent_id: parent });
+  must(await sb.from('sections').insert({ owner_id: S.user.id, course_id: S.course.id, parent_id: parent, title, kind, position }));
+  if (parent) { S.collapsed.delete(parent); saveCollapsed(); }
+  await viewCourse(S.course.id);
+}
+async function moveSection(id, dir) {
+  const n = S.tree.by.get(id), sibs = n.parent_id ? S.tree.by.get(n.parent_id).children : S.tree.roots;
+  const i = sibs.findIndex(x => x.id === id), j = i + dir; if (j < 0 || j >= sibs.length) return;
+  const arr = sibs.slice(); [arr[i], arr[j]] = [arr[j], arr[i]];
+  const jobs = arr.map((x, k) => x.position === k ? null : sb.from('sections').update({ position: k }).eq('id', x.id)).filter(Boolean);
+  (await Promise.all(jobs)).forEach(r => { if (r.error) throw r.error; });
+  await viewCourse(S.course.id);
+}
+
+/* ============ lesson page ============ */
+async function viewLesson(id, tab) {
+  const tok = ++S.nav; S.view = 'lesson';
+  await swr('lesson:' + id, tok, async () => {
+    const node = S.tree && S.tree.by.get(id);
+    const wq = fetchAll((a, b) => sb.from('words').select('*').eq('section_id', id).eq('status', 'approved').order('position').order('created_at').range(a, b));
+    const sec = node ? (({ children, ownTotal, ownDone, total, doneCount, ...r }) => r)(node) : must(await sb.from('sections').select('*').eq('id', id).maybeSingle());
+    if (!sec) return null;
+    const all = node ? [...S.tree.by.values()] : await fetchAll((a, b) => sb.from('sections').select('id,parent_id,title').eq('course_id', sec.course_id).order('created_at').range(a, b));
+    const by = new Map(all.map(s => [s.id, s])), names = []; let cur = sec.parent_id;
+    while (cur && by.has(cur) && names.length < 20) { names.unshift(by.get(cur).title); cur = by.get(cur).parent_id; }
+    return { sec, words: await wq, path: names.join(' / ') };
+  }, d => {
+    if (tok !== S.nav) return;
+    if (!d) return shell({ title: 'غير موجود', back: '#/', body: '<p class="muted center pad">الدرس غير موجود.</p>' });
+    S.lesson = { sec: d.sec, words: d.words, path: d.path, tab }; drawLesson();
+  }, () => shell({ title: '…', back: '#/', body: loadingHtml }));
+}
+function drawLesson() {
+  const L = S.lesson, tab = L.tab, dn = L.words.filter(w => w.done).length, pc = pctOf(dn, L.words.length);
+  const tl = (t, l) => `<a class="tab ${tab === t ? 'on' : ''}" href="#/lesson/${esc(L.sec.id)}/${t}">${l}</a>`;
+  shell({ title: L.sec.title, sub: esc(L.path), back: '#/course/' + L.sec.course_id,
+    body: `<div class="card pad hero"><div class="bar big"><i id="lbar" style="width:${pc}%"></i></div><div class="small muted" id="ltxt">${dn} / ${L.words.length} كلمة مكتملة · ${pc}%</div></div>
+    <nav class="tabs">${tl('study', 'دراسة')}${tl('test', 'اختبار')}${tl('words', 'الكلمات')}</nav><div id="tabbody"></div>` });
+  if (tab === 'test') drawTest(); else if (tab === 'words') drawWords(); else drawStudy();
+  setTimeout(() => loadPool().catch(() => {}), 1200);
+}
+function updateLessonProgress() {
+  persistLesson();
+  const L = S.lesson, dn = L.words.filter(w => w.done).length, pc = pctOf(dn, L.words.length);
+  const b = $('#lbar'), t = $('#ltxt'); if (b) b.style.width = pc + '%'; if (t) t.textContent = `${dn} / ${L.words.length} كلمة مكتملة · ${pc}%`;
+}
+
+/* ---------- study ---------- */
+function curWord() { const L = S.lesson, st = S.study; return L.words.find(w => w.id === st.order[st.idx]); }
+function studyHtml() {
+  const L = S.lesson, st = S.study, byId = new Map(L.words.map(w => [w.id, w]));
+  st.order = st.order.filter(id => byId.has(id)).concat(L.words.filter(w => !st.order.includes(w.id)).map(w => w.id));
+  if (!st.order.length) return `<div class="card pad center"><p>لسه مفيش كلمات في الدرس ده.</p><a class="btn" href="#/lesson/${esc(L.sec.id)}/words">أضف كلمات</a></div>`;
+  if (st.idx >= st.order.length) st.idx = st.order.length - 1;
+  const w = byId.get(st.order[st.idx]), last = st.idx >= st.order.length - 1;
+  const dirc = st.dir ? 'in-' + st.dir : ''; st.dir = '';
+  [0, 1, 2].forEach(k => warm(byId.get(st.order[st.idx + k])));
+  const img = w.image_path ? `<img class="pic" src="${esc(imgUrl(w.image_path))}" alt="">` : genArt(w.en, 'pic', w.pos);
+  const front = `${img}${w.image_path ? `<div class="en">${esc(w.en)}</div>${w.pos ? `<div class="pos">${esc(w.pos)}</div>` : ''}` : ''}<div class="hint">اضغط لإظهار المعنى</div>`;
+  const back = `<div class="en sm">${esc(w.en)}</div><div class="ar">${esc(w.ar || '— لا يوجد معنى —')}</div>${w.pron_ar ? `<div class="pron">${esc(w.pron_ar)}</div>` : ''}${w.example_en ? `<div class="ex">${esc(w.example_en)}</div>${w.example_ar ? `<div class="exar">${esc(w.example_ar)}</div>` : ''}<button class="chip" data-act="speak-ex">${ic('vol')} المثال</button>` : ''}`;
+  const rates = [0.6, 0.8, 1, 1.2].map(r => `<option value="${r}" ${S.pref.rate === r ? 'selected' : ''}>${r}×</option>`).join('');
+  return `<div class="deckhead small muted" dir="ltr">${st.idx + 1} / ${st.order.length}</div>
+  <div class="stage"><button class="audio" data-act="speak" aria-label="نطق">${ic('vol')}</button><div class="scard ${st.flipped ? 'flipped' : ''} ${dirc}" data-act="flip"><div class="face">${front}</div><div class="face bk">${back}</div></div>${w.image_path ? `<button class="pdel" data-act="pic-del" data-id="${esc(w.id)}" title="حذف الصورة" aria-label="حذف الصورة">${ic('trash')}</button>` : ''}</div>
+  <div class="nav2"><button class="btn ghost" data-act="prev" ${st.idx <= 0 ? 'disabled' : ''}>${ic('back')} السابق</button><button class="btn" data-act="next" ${last ? 'disabled' : ''}>التالي ${ic('next')}</button></div>
+  <div class="ctl"><label>السرعة <select data-pref="rate">${rates}</select></label>
+  <label>اللهجة <select data-pref="accent"><option value="en-US" ${S.pref.accent === 'en-US' ? 'selected' : ''}>أمريكي</option><option value="en-GB" ${S.pref.accent === 'en-GB' ? 'selected' : ''}>بريطاني</option></select></label>
+  <button class="chip ${st.shuffled ? 'on' : ''}" data-act="shuffle">${ic('shuffle')} عشوائي</button></div>`;
+}
+function drawStudy() {
+  const L = S.lesson;
+  if (!S.study || S.study.lid !== L.sec.id) S.study = { lid: L.sec.id, idx: 0, flipped: false, shuffled: false, order: L.words.map(w => w.id) };
+  const el = $('#tabbody'); if (el) el.innerHTML = studyHtml();
+}
+
+/* ---------- test ---------- */
+const radioGroup = (name, label, opts, def) => `<div class="seg-g"><div class="lg">${label}</div><div class="segrow" role="radiogroup">${opts.map(([v, l]) => `<label><input type="radio" name="${name}" value="${v}" ${v === def ? 'checked' : ''}><span>${l}</span></label>`).join('')}</div></div>`;
+function testSetupHtml() {
+  const usable = S.lesson.words.filter(w => w.en && w.ar).length;
+  if (!usable) return `<div class="card pad center"><p>محتاج كلمات لها معنى عربي عشان تبدأ اختبار.</p><a class="btn" href="#/lesson/${esc(S.lesson.sec.id)}/words">أضف كلمات</a></div>`;
+  return `<form class="card pad" data-form="test-setup"><h3 style="margin-top:0">إعداد الاختبار</h3>
+  ${radioGroup('dir', 'نوع الاختبار', [['ea', 'إنجليزي ← عربي'], ['ae', 'عربي ← إنجليزي'], ['mix', 'الاتنين'], ['sent', 'جمل: أكمل الجملة']], 'ea')}
+  ${radioGroup('mode', 'الطريقة', [['mc', 'اختيار من متعدد'], ['type', 'كتابة']], 'mc')}
+  ${radioGroup('only', 'الكلمات', [['all', 'كل الكلمات'], ['notdone', 'غير المكتملة فقط']], 'all')}
+  <label class="check"><input type="checkbox" name="auto" checked><span>علّم الكلمات اللي جاوبتها صح من أول مرة كمكتملة (ويمكنك التراجع)</span></label>
+  <p class="small muted">كلمات صالحة للاختبار: ${usable} · جمل جاهزة: ${S.lesson.words.filter(w => clozeOf(w)).length}. الكلمات الغلط بتتكرر لحد ما تجاوبها صح. اختبار الجمل بيشتغل من غير نت على الأمثلة المحفوظة.</p>
+  <button class="btn wide">ابدأ الاختبار</button></form>`;
+}
+function drawTest() {
+  const el = $('#tabbody'); if (!el || !S.lesson || S.lesson.tab !== 'test') return;
+  const T = S.test;
+  if (!T || T.lid !== S.lesson.sec.id || T.phase === 'setup') { el.innerHTML = testSetupHtml(); fitSplit(); return; }
+  el.innerHTML = T.phase === 'result' ? resultHtml() : questionHtml();
+  if (T.phase === 'q') { const n = $('.qbox [data-act="next-q"]'); if (n) n.focus(); else { const i = $('.tin'); if (i && !i.disabled) i.focus(); } }
+  fitSplit();
+}
+function questionHtml() {
+  const T = S.test, q = T.q, w = q.w, correctText = q.dir === 'ea' ? w.ar : (q.dir === 'sent' ? q.cz.surface : w.en);
+  const mastered = T.total - T.qs.filter(x => x.ok !== true).length;
+  const prompt = q.dir === 'sent' ? sentPrompt(q, T.answered) : q.dir === 'ea' ? `<div class="qen">${esc(w.en)}</div>${w.pos ? `<div class="pos">${esc(w.pos)}</div>` : ''}<button class="chip" data-act="speak-q">${ic('vol')} نطق</button>` : `<div class="qar">${esc(w.ar)}</div>${w.pos ? `<div class="pos">${esc(w.pos)}</div>` : ''}`;
+  let body;
+  if (T.cfg.mode === 'mc') {
+    body = `<div class="opts">${q.options.map((o, i) => `<button class="opt ${T.answered ? (o.correct ? 'ok' : (i === T.chosen ? 'bad' : '')) : ''}" data-act="opt" data-i="${i}" ${T.answered ? 'disabled' : ''} ${q.dir === 'ea' ? '' : 'dir="ltr"'}>${esc(o.text)}</button>`).join('')}</div>`;
+  } else {
+    body = `<form data-form="test-type"><input class="tin" name="ans" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.dir !== 'ea' ? ENA : ARA} ${T.answered ? 'disabled' : ''} value="${esc(T.typed || '')}" placeholder="${q.dir === 'ea' ? 'اكتب المعنى بالعربي' : q.dir === 'sent' ? 'Type the missing word' : 'Type the English word'}">
+    ${T.answered ? '' : '<div class="row"><button type="button" class="btn ghost" data-act="test-skip">مش عارف</button><button class="btn">تحقق</button></div>'}</form>`;
+  }
+  const fb = T.answered ? `<div class="fb ${T.lastCorrect ? 'ok' : 'bad'}">${T.lastCorrect ? ic('check') + ' إجابة صحيحة' : `${ic('x')} الإجابة الصحيحة: <b ${q.dir !== 'ea' ? 'dir="ltr"' : ''}>${esc(correctText)}</b>`}</div>` : '';
+  const next = T.answered ? `<button class="btn wide" data-act="next-q">التالي ${ic('next')}</button>` : '';
+  return `<div class="qsplit"><div class="qpane"><div class="qhead small muted"><span>جولة ${T.round}${T.round > 1 ? ' — راجع اللي غلطت فيه' : ''}</span><span dir="ltr">${mastered} / ${T.total}</span></div><div class="bar" style="margin-bottom:10px"><i style="width:${pctOf(mastered, T.total)}%"></i></div>
+  <div class="card qbox">${prompt}${body}${fb}${next}</div></div>${qnavHtml()}</div>`;
+}
+function resultHtml() {
+  const T = S.test, sc = T.firstCorrect.size, wrong = [...T.firstWrong].map(id => S.lesson.words.find(w => w.id === id)).filter(Boolean);
+  return `<div class="card pad center"><div class="ring" style="--p:${pctOf(sc, T.total)}"><b dir="ltr">${sc} / ${T.total}</b></div><div class="muted">${pctOf(sc, T.total)}% من أول محاولة</div>
+  ${T.marked.length ? `<p class="okbox">تم تعليم ${T.marked.length} كلمة كمكتملة. <button class="link" data-act="test-undo">تراجع</button></p>` : ''}
+  ${wrong.length ? `<h4>الكلمات اللي غلطت فيها</h4><ul class="wl">${wrong.map(w => `<li><b dir="ltr">${esc(w.en)}</b> — ${esc(w.ar)}</li>`).join('')}</ul>` : '<p>ممتاز! كل الإجابات صح من أول مرة.</p>'}
+  <button class="btn wide" data-act="test-new">اختبار جديد</button></div>`;
+}
+async function loadPool() {
+  const cid = S.lesson.sec.course_id; if (S.poolFor === cid) return;
+  S.pool = await fetchAll((a, b) => sb.from('course_words').select('id,en,ar').eq('course_id', cid).order('id').range(a, b)); S.poolFor = cid;
+}
+function makeOptions(w, dir) {
+  const key = dir === 'ea' ? 'ar' : 'en', nf = dir === 'ea' ? normAr : enKey, seen = new Set([nf(w[key])]), picks = [];
+  for (const p of shuffle(S.pool)) { if (p.id === w.id) continue; const t = p[key]; if (!t || !String(t).trim()) continue; const k = nf(t); if (!k || seen.has(k)) continue; seen.add(k); picks.push(t); if (picks.length === 3) break; }
+  return shuffle([{ text: w[key], correct: true }, ...picks.map(t => ({ text: t }))]);
+}
+async function startTest(cfg) {
+if (cfg.dir !== 'sent') { try { await loadPool(); } catch (e) { console.error(e); S.pool = S.lesson.words; S.poolFor = null; } }
+const sent = cfg.dir === 'sent', pool = S.lesson.words.filter(w => (sent ? clozeOf(w) : w.en && w.ar) && (cfg.only === 'notdone' ? !w.done : true));
+if (!pool.length) return toast(sent ? 'مفيش جمل أمثلة صالحة — ضيف أمثلة فيها الكلمة نفسها' : 'مفيش كلمات مطابقة للاختيار ده', 'bad');
+if (cfg.mode === 'mc' && (sent ? S.lesson.words.length : S.pool.filter(p => p.ar && p.en).length) < 2) { cfg.mode = 'type'; toast('عدد الكلمات قليل للاختيار من متعدد، تم التحويل للكتابة'); }
+/* every question keeps its own state (st: 0 unopened, 1 opened, 2 answered) so the navigator can jump between them */
+const T = S.test = {
+  lid: S.lesson.sec.id, cfg, phase: 'q', round: 1, total: pool.length, qs: [], i: 0, q: null, seen: new Set(), firstCorrect: new Set(), firstWrong: new Set(), marked: [],
+  get answered() { return !!this.q && this.q.st === 2; }, set answered(v) { if (this.q) this.q.st = v ? 2 : 1; },
+  get chosen() { return this.q ? this.q.chosen : null; }, set chosen(v) { if (this.q) this.q.chosen = v; },
+  get typed() { return this.q ? this.q.typed : ''; }, set typed(v) { if (this.q) this.q.typed = v; },
+  get lastCorrect() { return this.q ? this.q.ok : null; }, set lastCorrect(v) { if (this.q) this.q.ok = v; }
+};
+setRound(T, shuffle(pool.map(w => w.id)));
+if (!T.qs.length) { S.test = null; return toast('مفيش أسئلة صالحة للاختبار ده', 'bad'); }
+drawTest();
+}
+function newQ(T, id) {
+  const w = S.lesson.words.find(x => x.id === id); if (!w) return null;
+  const dir = T.cfg.dir === 'mix' ? (Math.random() < .5 ? 'ea' : 'ae') : T.cfg.dir, cz = dir === 'sent' ? clozeOf(w) : null;
+  if (dir === 'sent' && !cz) return null;
+  return { w, dir, cz, options: T.cfg.mode === 'mc' ? (cz ? makeSentOptions(w, cz) : makeOptions(w, dir)) : null, st: 0, chosen: null, typed: '', ok: null };
+}
+function setRound(T, ids) { T.qs = ids.map(id => newQ(T, id)).filter(Boolean); T.i = 0; T.q = T.qs[0] || null; if (T.q) T.q.st = 1; }
+function go(i) {
+  const T = S.test; if (!T || i < 0 || i >= T.qs.length) return;
+  clearTimeout(T.timer); T.i = i; T.q = T.qs[i]; if (T.q.st === 0) T.q.st = 1; drawTest();
+}
+function nextQuestion() {   // next unanswered question; round finished -> repeat the missed ones, or finish
+  const T = S.test; clearTimeout(T.timer);
+  for (let k = 1; k <= T.qs.length; k++) { const j = (T.i + k) % T.qs.length; if (T.qs[j].st !== 2) return go(j); }
+  const miss = T.qs.filter(x => !x.ok).map(x => x.w.id);
+  if (!miss.length) return finishTest();
+  T.round++; setRound(T, shuffle(miss)); if (!T.qs.length) return finishTest(); drawTest();
+}
+function recordAnswer(correct) {
+  const T = S.test, q = T.q, id = q.w.id; q.st = 2; q.ok = correct;
+  if (!T.seen.has(id)) { T.seen.add(id); (correct ? T.firstCorrect : T.firstWrong).add(id); }
+  drawTest();
+  if (correct) T.timer = setTimeout(() => { if (S.test === T && T.q === q && T.phase === 'q') nextQuestion(); }, 750);
+}
+/* exam-style navigator, shown as the second half of the split quiz screen */
+function qnavHtml() {
+  const T = S.test, qs = T.qs, opened = qs.filter(x => x.st >= 1).length, solved = qs.filter(x => x.ok === true).length, unsolved = qs.filter(x => x.st >= 1 && x.ok !== true).length;
+  const st = (l, v, c) => `<div class="qst"><small>${l}</small><b class="${c || ''}">${v}</b></div>`;
+  return `<aside class="card qnavp">
+<button class="btn wide" data-act="test-end">إنهاء الاختبار</button>
+<div class="qstats">${st('الدرجات', T.total)}${st('الأسئلة', qs.length)}${st('الحالي', T.i + 1)}${st('تم فتحها', opened, 'y')}${st('غير المحلولة', unsolved, 'r')}${st('المحلولة', solved, 'b')}</div>
+<div class="qgrid">${qs.map((x, i) => `<button class="qn ${x.ok === true ? 'ok' : x.st >= 1 ? 'bad' : ''} ${i === T.i ? 'cur' : ''}" data-act="q-go" data-i="${i}" aria-label="سؤال ${i + 1}">${i + 1}</button>`).join('')}</div>
+<div class="row"><button class="btn" data-act="q-prev" ${T.i ? '' : 'disabled'}>السابق</button><button class="btn" data-act="next-q">التالي</button></div>
+</aside>`;
+}
+/* the quiz fills the screen under the header (two halves, no page scroll) */
+function fitSplit() {
+  const el = $('.qsplit');
+  if (!el) { if (S.inSplit) { S.inSplit = false; window.scrollTo(0, 0); } return; }
+  S.inSplit = true;
+  const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight, hd = $('.top'), y0 = (hd ? hd.getBoundingClientRect().height : 0) + 8;
+  el.style.height = Math.max(300, vh - y0 - 10) + 'px';
+  window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.scrollY - y0));
+}
+window.addEventListener('resize', () => { if ($('.qsplit')) fitSplit(); });
+function checkTyped(w, dir, ans) {
+if (dir === 'sent') { const u = enKey(ans), c = S.test.q.cz; return !!u && [c.surface, w.en].some(x => enKey(x) === u); }
+  if (dir === 'ea') { const u = normAr(ans); if (!u) return false; return w.ar.split(/[،,;؛\/|]/).map(normAr).filter(Boolean).includes(u) || normAr(w.ar) === u; }
+  const u = enKey(ans); if (!u) return false; return w.en.split('/').map(enKey).filter(Boolean).includes(u) || enKey(w.en) === u;
+}
+async function setDone(ids, val) {
+  for (let i = 0; i < ids.length; i += 50) must(await sb.from('words').update({ done: val }).in('id', ids.slice(i, i + 50)));
+  S.lesson.words.forEach(w => { if (ids.includes(w.id)) w.done = val; });
+  updateLessonProgress();
+}
+async function finishTest() {
+  const T = S.test; T.phase = 'result';
+  try { must(await sb.from('quiz_attempts').insert({ owner_id: S.user.id, section_id: S.lesson.sec.id, mode: `${T.cfg.mode}:${T.cfg.dir}`, score: T.firstCorrect.size, total: T.total, wrong_word_ids: [...T.firstWrong] })); }
+  catch (e) { console.error(e); toast('تعذّر حفظ النتيجة', 'bad'); }
+  if (T.cfg.auto) {
+    const ids = [...T.firstCorrect].filter(id => !S.lesson.words.find(w => w.id === id)?.done);
+    if (ids.length) { try { await setDone(ids, true); T.marked = ids; } catch (e) { console.error(e); toast('تعذّر تعليم الكلمات كمكتملة', 'bad'); } }
+  }
+  drawTest();
+}
+
+/* ---------- words tab ---------- */
+function wordRow(w) {
+  return `<div class="wrow ${w.done ? 'is-done' : ''}${S.selMode && S.sel.has(w.id) ? ' is-sel' : ''}" data-id="${esc(w.id)}"><div class="wtop">
+    ${S.selMode ? `<label class="wcell wdone" title="تحديد"><input type="checkbox" class="selbox" ${S.sel.has(w.id) ? 'checked' : ''}></label>` : `<label class="wcell wdone" title="مكتملة"><input type="checkbox" data-f="done" ${w.done ? 'checked' : ''}></label>`}
+    <div class="wcell tw"><button class="thumb" data-act="pic" title="${esc(creditPlain(w.image_credit) || 'صورة الكلمة')}">${w.image_path ? `<img src="${esc(imgUrl(w.image_path))}" alt="" loading="lazy">` : ic('image')}</button>${w.image_path ? `<button class="thx" data-act="pic-del" title="حذف الصورة" aria-label="حذف الصورة">${ic('x')}</button>` : ''}</div>
+    <div class="wact"><button class="icon-btn" data-act="speak-row" title="نطق">${ic('vol')}</button><button class="icon-btn danger" data-act="del-word" title="حذف">${ic('trash')}</button></div></div>
+    <div class="wcell" data-l="English"><input ${ENA} data-f="en" value="${esc(w.en)}"></div>
+    <div class="wcell" data-l="النوع"><input ${ENA} data-f="pos" value="${esc(w.pos)}" placeholder="n. / v. / adj."></div>
+    <div class="wcell" data-l="المعنى"><input ${ARA} data-f="ar" value="${esc(w.ar)}"></div>
+    <div class="wcell" data-l="النطق"><input ${ARA} data-f="pron_ar" value="${esc(w.pron_ar)}"></div>
+    <div class="wcell wex" data-l="مثال"><input ${ENA} data-f="example_en" value="${esc(w.example_en)}"><input ${ARA} data-f="example_ar" value="${esc(w.example_ar)}" placeholder="ترجمة المثال" class="exar-in"></div></div>`;
+}
+const wMatch = (w, q) => { const lo = q.toLowerCase(), qa = normAr(q); return [w.en, w.pos, w.example_en].some(x => String(x ?? '').toLowerCase().includes(lo)) || (!!qa && [w.ar, w.pron_ar, w.example_ar].some(x => normAr(x).includes(qa))); };
+function filteredWords() { const f = S.wfilter, q = (S.wq || '').trim(); return S.lesson.words.filter(w => (f === 'all' || (f === 'done' ? w.done : !w.done)) && (!q || wMatch(w, q))); }
+S.sel = new Set(); S.selMode = false;
+document.addEventListener('change', e => { const t = e.target; if (t.classList && t.classList.contains('selbox')) { const row = t.closest('.wrow'); if (!row) return; if (t.checked) S.sel.add(row.dataset.id); else S.sel.delete(row.dataset.id); row.classList.toggle('is-sel', t.checked); const sc = $('#selcount'); if (sc) sc.textContent = S.sel.size; } });
+let wqT; document.addEventListener('input', e => { const t = e.target; if (t && t.id === 'wsearch') { clearTimeout(wqT); wqT = setTimeout(() => { S.wq = t.value; drawWordList(); }, 120); } });
+function drawWordList() { persistLesson(); const el = $('#wlist'); if (el) { const l = filteredWords(); el.innerHTML = l.map(wordRow).join('') || `<p class="muted center pad">${S.wq ? 'لا توجد كلمات مطابقة للبحث.' : 'مفيش كلمات هنا.'}</p>`; const sc = $('#selcount'); if (sc) sc.textContent = S.sel.size; const c = $('#wcount'); if (c) c.textContent = (S.wq || '').trim() ? `${l.length} / ${S.lesson.words.length}` : ''; } }
+function drawWords() {
+  const f = S.wfilter, el = $('#tabbody'); if (!el) return;
+  if (S.wqFor !== S.lesson.sec.id) { S.wq = ''; S.wqFor = S.lesson.sec.id; S.selMode = false; S.sel = new Set(); }
+  el.innerHTML = `<details class="card pad addbox"><summary>＋ إضافة كلمة</summary>
+  <form data-form="add-word" class="addgrid"><input name="en" ${ENA} enterkeyhint="next" placeholder="English *" required><input name="pos" ${ENA} enterkeyhint="next" placeholder="النوع n./v./adj."><input name="ar" ${ARA} placeholder="المعنى بالعربي"><input name="pron_ar" ${ARA} placeholder="النطق بحروف عربية"><input name="example_en" ${ENA} placeholder="Example sentence" class="span"><input name="example_ar" ${ARA} placeholder="ترجمة المثال بالعربي" class="span"><button class="btn">إضافة</button></form>
+  <details class="bulk"><summary>إضافة جماعية</summary><form data-form="bulk-words"><textarea name="text" rows="6" dir="auto" placeholder="apple = تفاحة&#10;run | يجري | v."></textarea><p class="small muted">سطر لكل كلمة: الإنجليزي ثم المعنى ثم (اختياري) النوع، مفصولين بـ = أو | أو Tab أو " - ".</p><button class="btn ghost">إضافة الكل</button></form></details></details>
+  <div class="srch">${ic('search')}<input id="wsearch" type="search" dir="auto" enterkeyhint="search" autocomplete="off" placeholder="ابحث في الكلمات: English أو عربي" value="${esc(S.wq || '')}"><span id="wcount" class="small muted"></span></div>
+  <div class="toolbar"><div class="chips">${chip('all', 'الكل', f, 'wfilter')}${chip('notdone', 'لم يكتمل', f, 'wfilter')}${chip('done', 'مكتمل', f, 'wfilter')}</div><div class="grow"></div><button class="btn sm ghost" data-act="sel-toggle">${S.selMode ? 'إنهاء التحديد' : 'تحديد'}</button><button class="btn sm" data-act="import-words">${ic('up')} استيراد Excel</button><button class="btn sm ghost" data-act="auto-images">${ic('image')} صور تلقائية</button><button class="btn sm ghost" data-act="auto-audio">${ic('vol')} تحميل النطق</button><button class="btn sm ghost" data-act="export-lesson">${ic('down2')} تصدير</button></div>
+  <div class="selbar" id="selbar"${S.selMode ? '' : ' hidden'}><span>المحدد: <b id="selcount">${S.sel.size}</b></span><button class="btn sm ghost" data-act="sel-all">تحديد الكل</button><div class="grow"></div><button class="btn sm ghost danger" data-act="sel-delpics">حذف الصور</button><button class="btn sm danger" data-act="sel-delwords">حذف الكلمات</button></div>
+  <div class="whead"><span></span><span></span><span>English</span><span>النوع</span><span>المعنى</span><span>النطق</span><span>مثال</span><span></span></div><div id="wlist"></div>`;
+  drawWordList();
+}
+
+/* ============ actions (clicks) ============ */
+const nodeById = id => S.tree.by.get(id);
+const ACTIONS = {
+  cancel: () => closeModal(),
+  signout: async () => { Object.keys(localStorage).filter(k => k.startsWith('c:')).forEach(k => localStorage.removeItem(k)); await sb.auth.signOut(); S.lesson = null; S.view = ''; S.test = null; },
+  'add-course': async () => {
+    const fd = await formModal({ title: 'كورس جديد', fields: [{ name: 'title', label: 'اسم الكورس', required: true }, { name: 'description', label: 'وصف (اختياري)' }, { name: 'cover', label: 'صورة الغلاف', type: 'file' }], submit: 'إضافة' });
+    if (!fd) return; const title = String(fd.get('title')).trim(); if (!title) return;
+    const f = fd.get('cover'); const cover_path = f && f.size ? await uploadImage('covers', f, 960, '', false) : null;
+    const position = await nextPos('courses', {});
+    must(await sb.from('courses').insert({ owner_id: S.user.id, title, description: orNull(fd.get('description')), cover_path, position }));
+    toast('تمت الإضافة'); route();
+  },
+  'course-menu': async () => {
+    const k = await sheet(S.course.title, [{ key: 'export', label: 'تصدير الكورس (Excel)' }, { key: 'rename', label: 'إعادة تسمية الكورس' }, { key: 'cover', label: 'تغيير صورة الغلاف' }, ...(S.course.cover_path ? [{ key: 'rmcover', label: 'حذف صورة الغلاف', danger: true }] : []), { key: 'del', label: 'حذف الكورس', danger: true }]);
+    if (k === 'export') { await exportCourse(S.course); return; }
+    if (k === 'rename') {
+      const fd = await formModal({ title: 'اسم الكورس', fields: [{ name: 'title', label: 'الاسم', value: S.course.title, required: true }] }); if (!fd) return;
+      const t = String(fd.get('title')).trim(); if (!t) return;
+      must(await sb.from('courses').update({ title: t }).eq('id', S.course.id)); S.course.title = t; drawCourse();
+    } else if (k === 'cover') {
+      const fd = await formModal({ title: 'صورة الغلاف', fields: [{ name: 'cover', label: 'اختر صورة', type: 'file', required: true }], submit: 'رفع' }); if (!fd) return;
+      const f = fd.get('cover'); if (!f || !f.size) return;
+      const path = await uploadImage('covers', f, 960, '', false), old = S.course.cover_path;
+      must(await sb.from('courses').update({ cover_path: path }).eq('id', S.course.id)); S.course.cover_path = path;
+      if (old) sb.storage.from('covers').remove([old]); toast('تم تغيير الغلاف');
+} else if (k === 'rmcover') {
+const old = S.course.cover_path; if (!old) return;
+if (!confirm('حذف صورة الغلاف؟ هيظهر غلاف تلقائي باسم الكورس.')) return;
+must(await sb.from('courses').update({ cover_path: null }).eq('id', S.course.id)); S.course.cover_path = null;
+sb.storage.from('covers').remove([old]); toast('تم حذف صورة الغلاف');
+    } else if (k === 'del') {
+      if (!confirm(`حذف الكورس «${S.course.title}» بكل وحداته وكلماته؟ لا يمكن التراجع.`)) return;
+      must(await sb.from('courses').delete().eq('id', S.course.id));
+      if (S.course.cover_path) sb.storage.from('covers').remove([S.course.cover_path]);
+      location.hash = '#/';
+    }
+  },
+  cfilter: el => { S.cfilter = el.dataset.v; drawCourse(); },
+  'add-root': el => addSection(null, el.dataset.kind),
+  toggle: el => { const id = el.dataset.id, n = nodeById(id); if (!n.children.length) return; S.collapsed.has(id) ? S.collapsed.delete(id) : S.collapsed.add(id); saveCollapsed(); drawCourse(); },
+  'node-title': el => {
+    const id = el.dataset.id, n = nodeById(id);
+    if (n.kind === 'lesson' || !n.children.length) location.hash = `#/lesson/${id}/study`; else ACTIONS.toggle(el);
+  },
+  'node-menu': async el => {
+    const id = el.dataset.id, n = nodeById(id);
+    const k = await sheet(n.title, [{ key: 'open', label: 'فتح كدرس' }, { key: 'au', label: '＋ وحدة فرعية' }, { key: 'al', label: '＋ درس فرعي' }, { key: 'rename', label: 'إعادة تسمية' }, { key: 'up', label: 'تحريك لأعلى' }, { key: 'down', label: 'تحريك لأسفل' }, { key: 'del', label: 'حذف', danger: true }]);
+    if (k === 'open') location.hash = `#/lesson/${id}/study`;
+    else if (k === 'au') await addSection(id, 'unit');
+    else if (k === 'al') await addSection(id, 'lesson');
+    else if (k === 'up') await moveSection(id, -1);
+    else if (k === 'down') await moveSection(id, 1);
+    else if (k === 'rename') {
+      const fd = await formModal({ title: 'إعادة تسمية', fields: [{ name: 'title', label: 'الاسم', value: n.title, required: true }] }); if (!fd) return;
+      const t = String(fd.get('title')).trim(); if (!t) return;
+      must(await sb.from('sections').update({ title: t }).eq('id', id)); await viewCourse(S.course.id);
+    } else if (k === 'del') {
+      if (!confirm(`حذف «${n.title}» وكل ما بداخله من وحدات وكلمات؟ لا يمكن التراجع.`)) return;
+      must(await sb.from('sections').delete().eq('id', id)); await viewCourse(S.course.id);
+    }
+  },
+  /* study */
+  flip: () => { const c = $('.scard'); if (!S.study || !c) return; S.study.flipped = !S.study.flipped; c.classList.toggle('flipped', S.study.flipped); },
+  next: () => { const st = S.study; if (st && st.idx < st.order.length - 1) { st.idx++; st.flipped = false; st.dir = 'next'; drawStudy(); } },
+  prev: () => { const st = S.study; if (st && st.idx > 0) { st.idx--; st.flipped = false; st.dir = 'prev'; drawStudy(); } },
+  speak: () => { const w = curWord(); if (w) playWord(w); },
+  'speak-ex': () => { const w = curWord(); if (w) speak(w.example_en); },
+  shuffle: () => { const st = S.study; st.shuffled = !st.shuffled; st.order = st.shuffled ? shuffle(S.lesson.words.map(w => w.id)) : S.lesson.words.map(w => w.id); st.idx = 0; st.flipped = false; drawStudy(); },
+  /* test */
+  opt: el => { const T = S.test; if (!T || T.answered) return; const i = +el.dataset.i; T.chosen = i; recordAnswer(!!T.q.options[i].correct); },
+  'next-q': () => { const T = S.test; if (!T || T.phase !== 'q') return; if (T.i < T.qs.length - 1) go(T.i + 1); else nextQuestion(); },
+  'test-skip': () => { const T = S.test; if (!T || T.answered) return; T.typed = ''; recordAnswer(false); },
+  'speak-q': () => { if (S.test && S.test.q) speak(S.test.q.dir === 'sent' ? S.test.q.w.example_en : S.test.q.w.en); },
+  'test-new': () => { S.test = null; drawTest(); },
+  'test-undo': async () => { const T = S.test; if (!T || !T.marked.length) return; await setDone(T.marked, false); T.marked = []; drawTest(); toast('تم التراجع'); },
+  /* words */
+  wfilter: el => { S.wfilter = el.dataset.v; drawWords(); },
+  'speak-row': el => { const w = S.lesson.words.find(x => x.id === el.closest('.wrow').dataset.id); if (w) playWord(w); },
+  'del-word': async el => {
+    const w = S.lesson.words.find(x => x.id === el.closest('.wrow').dataset.id); if (!w) return;
+    if (!confirm(`حذف الكلمة «${w.en}»؟`)) return;
+    must(await sb.from('words').delete().eq('id', w.id));
+    if (w.image_path) sb.storage.from('word-images').remove([w.image_path]);
+    S.lesson.words = S.lesson.words.filter(x => x.id !== w.id); S.poolFor = null; drawWordList(); updateLessonProgress();
+  },
+  'q-prev': () => { const T = S.test; if (T && T.phase === 'q' && T.i > 0) go(T.i - 1); },
+'q-go': el => { const T = S.test; if (T && T.phase === 'q') go(+el.dataset.i); },
+'test-end': () => {
+const T = S.test; if (!T || T.phase !== 'q') return;
+const left = T.qs.filter(x => x.st !== 2).length;
+if (!confirm(left ? `لسه ${left} سؤال ما اتجاوبوش وهيتحسبوا غلط. تنهي الاختبار؟` : 'تنهي الاختبار؟')) return;
+clearTimeout(T.timer);
+T.qs.forEach(x => { if (x.st !== 2 && !T.seen.has(x.w.id)) { T.seen.add(x.w.id); T.firstWrong.add(x.w.id); } });
+finishTest();
+},
+'sel-toggle': () => { S.selMode = !S.selMode; S.sel = new Set(); drawWords(); },
+'sel-all': () => { const ids = filteredWords().map(w => w.id); S.sel = ids.length && ids.every(id => S.sel.has(id)) ? new Set() : new Set(ids); drawWordList(); },
+'sel-delpics': async () => {
+const ws = S.lesson.words.filter(w => S.sel.has(w.id) && w.image_path);
+if (!ws.length) return toast('مفيش صور في الكلمات المحددة', 'bad');
+if (!confirm(`حذف صور ${ws.length} كلمة؟ لا يمكن التراجع.`)) return;
+const ids = ws.map(w => w.id), paths = ws.map(w => w.image_path);
+for (let i = 0; i < ids.length; i += 50) must(await sb.from('words').update({ image_path: null, image_credit: null }).in('id', ids.slice(i, i + 50)));
+for (let i = 0; i < paths.length; i += 50) sb.storage.from('word-images').remove(paths.slice(i, i + 50));
+ws.forEach(w => { w.image_path = null; w.image_credit = null; }); drawWordList(); toast(`تم حذف ${ws.length} صورة`);
+},
+'sel-delwords': async () => {
+const ws = S.lesson.words.filter(w => S.sel.has(w.id)); if (!ws.length) return toast('حدد كلمات الأول', 'bad');
+if (!confirm(`حذف ${ws.length} كلمة نهائيًا؟ لا يمكن التراجع.`)) return;
+const ids = ws.map(w => w.id), paths = ws.map(w => w.image_path).filter(Boolean);
+for (let i = 0; i < ids.length; i += 50) must(await sb.from('words').delete().in('id', ids.slice(i, i + 50)));
+for (let i = 0; i < paths.length; i += 50) sb.storage.from('word-images').remove(paths.slice(i, i + 50));
+S.lesson.words = S.lesson.words.filter(w => !S.sel.has(w.id)); S.sel = new Set(); S.poolFor = null; drawWordList(); updateLessonProgress(); toast(`تم حذف ${ws.length} كلمة`);
+},
+'pic-del': async el => {
+const w = S.lesson.words.find(x => x.id === (el.dataset.id || el.closest('.wrow')?.dataset.id)); if (!w || !w.image_path) return;
+if (!confirm(`حذف صورة الكلمة «${w.en}»؟`)) return;
+const old = w.image_path;
+must(await sb.from('words').update({ image_path: null, image_credit: null }).eq('id', w.id));
+sb.storage.from('word-images').remove([old]); w.image_path = null; w.image_credit = null;
+drawWordList(); if (S.lesson.tab === 'study') drawStudy(); toast('تم حذف الصورة');
+},
+pic: async el => {
+    const w = S.lesson.words.find(x => x.id === el.closest('.wrow').dataset.id); if (!w) return;
+    let k = 'change';
+    { const items = [{ key: 'change', label: 'رفع صورة من الجهاز' }, { key: 'search', label: 'بحث عن صورة مجانية' }]; if (w.image_path) items.push({ key: 'remove', label: 'حذف الصورة', danger: true }); k = await sheet('صورة الكلمة', items); if (!k) return; }
+    if (k === 'remove') {
+      must(await sb.from('words').update({ image_path: null, image_credit: null }).eq('id', w.id));
+      sb.storage.from('word-images').remove([w.image_path]); w.image_path = null; w.image_credit = null; drawWordList();
+    } else if (k === 'search') { await pickPicture(w); } else { S.picFor = w.id; $('#picfile').click(); }
+  }
+};
+document.addEventListener('click', async e => {
+  if (e.target.classList && e.target.classList.contains('ov')) return closeModal();
+  const sh = e.target.closest('[data-sheet]');
+  if (sh) { const it = S.sheetItems[+sh.dataset.sheet]; S.modalCancel = null; closeModal(); S.sheetRes(it.key); return; }
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const fn = ACTIONS[el.dataset.act]; if (!fn) return;
+  try { await fn(el, e); } catch (err) { console.error(err); toast(friendlyErr(err), 'bad'); }
+});
+
+/* ============ forms (submit) ============ */
+const FORMS = {
+  auth: async (form, e) => {
+    const fd = new FormData(form), mode = (e.submitter && e.submitter.value) || 'in', email = String(fd.get('email')).trim(), password = String(fd.get('password'));
+    if (mode === 'up') {
+      const { data, error } = await sb.auth.signUp({ email, password }); if (error) throw error;
+      if (!data.session) renderAuth('تم إنشاء الحساب. افتح رسالة التأكيد في بريدك ثم سجّل الدخول.');
+    } else { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; }
+  },
+  'add-word': async form => {
+    const fd = new FormData(form), L = S.lesson, en = String(fd.get('en')).trim(); if (!en) return;
+    const position = L.words.reduce((m, w) => Math.max(m, w.position), -1) + 1;
+    const row = await insWords({ owner_id: S.user.id, section_id: L.sec.id, en, pos: orNull(fd.get('pos')), ar: orNull(fd.get('ar')), pron_ar: orNull(fd.get('pron_ar')), example_en: orNull(fd.get('example_en')), example_ar: orNull(fd.get('example_ar')), ar_source: 'book', status: 'approved', position }, true);
+    L.words.push(row); S.poolFor = null; form.reset(); form.elements.en.focus(); drawWordList(); updateLessonProgress();
+  },
+  'bulk-words': async form => {
+    const text = String(new FormData(form).get('text')), L = S.lesson, SEP = /\s*(?:\||\t|=|\s[-–—]\s)\s*/;
+    const rows = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean).map(l => { const [en, ar, pos] = l.split(SEP); return { en: (en || '').trim(), ar: orNull(ar), pos: orNull(pos) }; }).filter(r => r.en);
+    if (!rows.length) return toast('مفيش أسطر صالحة', 'bad');
+    const base = L.words.reduce((m, w) => Math.max(m, w.position), -1) + 1;
+    const added = must(await sb.from('words').insert(rows.map((r, i) => ({ owner_id: S.user.id, section_id: L.sec.id, en: r.en, ar: r.ar, pos: r.pos, ar_source: 'book', status: 'approved', position: base + i }))).select());
+    L.words.push(...added); S.poolFor = null; form.reset(); drawWordList(); updateLessonProgress(); toast(`تمت إضافة ${added.length} كلمة`);
+  },
+  'test-setup': async form => {
+    const fd = new FormData(form);
+    await startTest({ dir: fd.get('dir'), mode: fd.get('mode'), only: fd.get('only'), auto: fd.get('auto') === 'on' });
+  },
+  'test-type': async form => {
+    const T = S.test; if (!T || T.answered) return;
+    const ans = String(new FormData(form).get('ans')); T.typed = ans; recordAnswer(checkTyped(T.q.w, T.q.dir, ans));
+  }
+};
+document.addEventListener('submit', async e => {
+  const form = e.target.closest('form[data-form]'); if (!form) return; e.preventDefault();
+  const btns = [...form.querySelectorAll('button')]; const fn = FORMS[form.dataset.form];
+  try { if (fn) { const p = fn(form, e); btns.forEach(b => b.disabled = true); await p; } }
+  catch (err) { console.error(err); toast(friendlyErr(err), 'bad'); }
+  finally { btns.forEach(b => b.disabled = false); }
+});
+
+/* ============ inline edits, prefs, picture file ============ */
+document.addEventListener('change', async e => {
+  const el = e.target;
+  if (el.matches('[data-pref]')) { S.pref[el.dataset.pref] = el.dataset.pref === 'rate' ? parseFloat(el.value) : el.value; lsSet('pref', S.pref); return; }
+  if (!el.matches('.wrow [data-f]')) return;
+  const row = el.closest('.wrow'), w = S.lesson.words.find(x => x.id === row.dataset.id), f = el.dataset.f; if (!w) return;
+  const val = el.type === 'checkbox' ? el.checked : el.value.trim();
+  try {
+    if (f === 'en' && !val) { el.value = w.en; return toast('الكلمة الإنجليزية لا يمكن أن تكون فارغة', 'bad'); }
+    const stored = (typeof val === 'string' && f !== 'en' && val === '') ? null : val;
+    must(await sb.from('words').update({ [f]: stored }).eq('id', w.id));
+    w[f] = stored; S.poolFor = null; persistLesson();
+    if (f === 'done') { row.classList.toggle('is-done', stored); updateLessonProgress(); if (S.wfilter !== 'all') setTimeout(drawWordList, 350); }
+  } catch (err) { console.error(err); toast(friendlyErr(err), 'bad'); if (el.type === 'checkbox') el.checked = !!w[f]; else el.value = w[f] ?? ''; }
+});
+$('#picfile').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f || !S.picFor || !S.lesson) return;
+  try {
+    const w = S.lesson.words.find(x => x.id === S.picFor); if (!w) return;
+    const path = await uploadImage('word-images', f, 840, w.id + '-');
+    must(await sb.from('words').update({ image_path: path, image_credit: null }).eq('id', w.id));
+    const old = w.image_path; w.image_path = path; w.image_credit = null;
+    if (old) sb.storage.from('word-images').remove([old]);
+    drawWordList(); toast('تم تغيير الصورة');
+  } catch (err) { console.error(err); toast(friendlyErr(err), 'bad'); }
+});
+document.addEventListener('keydown', e => {
+  if (S.view !== 'lesson' || !S.lesson || S.lesson.tab !== 'study' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight') ACTIONS.prev(); else if (e.key === 'ArrowLeft') ACTIONS.next(); else if (e.key === ' ') { e.preventDefault(); ACTIONS.flip(); }
+});
+
+/* ============ phase 2 + 3: edge functions, inbox, telegram, pictures, audio, export, PWA ============ */
+async function fnCall(name, body, query = '') {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) throw new Error('انتهت الجلسة، سجّل الدخول من جديد');
+  return fetch(`${SUPABASE_URL}/functions/v1/${name}${query}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + session.access_token, apikey: SUPABASE_KEY },
+    body: JSON.stringify(body || {})
+  });
+}
+async function fnJson(name, body, query) {
+  let r; try { r = await fnCall(name, body, query); } catch (e) { throw new Error(e.message === 'Failed to fetch' ? 'تعذّر الاتصال بالخدمة، تأكد من الإنترنت' : e.message); }
+  const j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((j && (j.error || j.message)) || 'خطأ ' + r.status);
+  return j || {};
+}
+async function pool(items, n, worker) {
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => { while (i < items.length) await worker(items[i++]); }));
+}
+
+/* ---- cached pronunciation (falls back to speechSynthesis) ---- */
+const cachedAccent = w => /En-uk-/i.test(w.audio_credit || '') ? 'en-GB' : /En-us-/i.test(w.audio_credit || '') ? 'en-US' : 'other';
+function playWord(w) {
+  if (!w) return;
+  if (w.audio_path && cachedAccent(w) === S.pref.accent) {
+    try {
+      if (S.audio) S.audio.pause();
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      const a = S.aud.get(w.id) || new Audio(pubUrl('word-audio', w.audio_path)); a.currentTime = 0; a.playbackRate = S.pref.rate; S.audio = a;
+      a.play().catch(() => speak(w.en)); return;
+    } catch { /* fall through */ }
+  }
+  speak(w.en);
+}
+
+/* ---- home hero (full-width header) ---- */
+function homeHero(n, prog) {
+  const P = Object.values(prog), t = P.reduce((a, p) => a + p.t, 0), d = P.reduce((a, p) => a + p.d, 0), pc = pctOf(d, t), h = new Date().getHours();
+  const hi = h < 12 ? 'صباح الخير' : h < 18 ? 'أهلاً بيك' : 'مساء الخير';
+  const msg = !t ? 'ابدأ بإضافة أول كورس وكلماته.' : pc >= 100 ? 'خلّصت كل الكلمات، ما شاء الله!' : pc >= 50 ? 'عدّيت نص الطريق، كمّل!' : 'كل كلمة بتحفظها بتقرّبك من الدرجة النهائية.';
+  return `<div class="hero-in"><div class="deck" aria-hidden="true"><i>nature</i><i>الطبيعة</i></div><h2>${hi}، يلا نذاكر</h2><p>${msg}</p>
+    <div class="stats"><div class="stat"><b>${d}</b><span>كلمة محفوظة</span></div><div class="stat"><b>${t - d}</b><span>متبقية</span></div><div class="stat"><b>${n}</b><span>كورس</span></div></div>
+    <div class="hbar"><i style="width:${pc}%"></i></div></div>`;
+}
+/* ---- home header ---- */
+function homeRight() {
+  const n = S.drafts || 0;
+  return `<a class="icon-btn" href="#/mistakes" title="كلماتي الغلط" aria-label="كلماتي الغلط">${ic('flag')}</a><a class="icon-btn rel" href="#/inbox" title="صندوق المراجعة" aria-label="صندوق المراجعة">${ic('inbox')}${n ? `<span class="dot">${n > 99 ? '99+' : n}</span>` : ''}</a>` +
+    '<button class="icon-btn" data-act="tg-panel" title="ربط تيليجرام" aria-label="تيليجرام">'+ic('bot')+'</button>' +
+    '<button class="icon-btn" data-act="signout" title="تسجيل الخروج" aria-label="خروج">'+ic('out')+'</button>';
+}
+
+/* ============ Inbox ============ */
+const srcIsImage = u => !!u && /^image\//.test(u.mime || '');
+const srcIsPdf = u => !!u && (u.mime === 'application/pdf' || /\.pdf$/i.test(u.file_name || ''));
+async function viewInbox() {
+  const tok = ++S.nav; S.view = 'inbox';
+  shell({ title: 'صندوق المراجعة', back: '#/', body: loadingHtml });
+  const [words, ups, secs, courses] = await Promise.all([
+    fetchAll((a, b) => sb.from('words').select('*').eq('status', 'draft').order('position').order('id').range(a, b)),
+    fetchAll((a, b) => sb.from('uploads').select('id,section_id,mime,file_name,status,words_count,error,created_at').order('created_at', { ascending: false }).order('id').range(a, b)),
+    fetchAll((a, b) => sb.from('sections').select('id,course_id,parent_id,title').order('id').range(a, b)),
+    sb.from('courses').select('id,title').then(must)
+  ]);
+  if (tok !== S.nav) return;
+  const cname = new Map(courses.map(c => [c.id, c.title])), by = new Map(secs.map(s => [s.id, s]));
+  const pathOf = id => {
+    const s = by.get(id); if (!s) return '—';
+    const names = []; let cur = s, n = 0;
+    while (cur && n++ < 30) { names.unshift(cur.title); cur = cur.parent_id ? by.get(cur.parent_id) : null; }
+    return [cname.get(s.course_id) || '?', ...names].join(' › ');
+  };
+  S.inbox = { words, ups, pathOf }; S.drafts = words.length;
+  drawInbox();
+}
+function inboxGroups() {
+  const I = S.inbox, by = new Map(), out = [];
+  I.words.forEach(w => { const k = w.upload_id || 'none'; if (!by.has(k)) by.set(k, []); by.get(k).push(w); });
+  I.ups.forEach(u => {
+    const ws = by.get(u.id) || [];
+    if (ws.length || ['failed', 'processing', 'received'].includes(u.status)) out.push({ up: u, id: u.id, words: ws, section: u.section_id });
+    by.delete(u.id);
+  });
+  by.forEach((ws, k) => out.push({ up: null, id: k, words: ws, section: ws[0] && ws[0].section_id }));
+  return out;
+}
+const findGroup = id => inboxGroups().find(g => g.id === id);
+function inboxRow(w) {
+  const low = w.confidence != null && w.confidence < 0.6, ai = w.ar_source === 'ai';
+  const f = (k, ph, ltr) => `<input ${ltr ? ENA : ARA} data-f="${k}" value="${esc(w[k])}" placeholder="${ph}">`;
+  return `<div class="irow ${low ? 'low' : ''}" data-id="${esc(w.id)}"><div class="irtop"><span class="badge ${ai ? 'warn' : 'ok'}">${ai ? 'المعنى من الـAI' : 'من الكتاب'}</span>${low ? '<span class="badge warn">ثقة منخفضة</span>' : ''}<div class="grow"></div><button class="icon-btn danger" style="width:34px;height:34px" data-act="del-draft" aria-label="حذف الكلمة">${ic('trash')}</button></div>
+    ${f('en', 'English', 1)}${f('pos', 'النوع', 1)}${f('ar', 'المعنى')}${f('pron_ar', 'النطق')}<input class="span" ${ENA} data-f="example_en" value="${esc(w.example_en)}" placeholder="Example"></div>`;
+}
+function inboxCard(g) {
+  const I = S.inbox, u = g.up, n = g.words.length, path = g.section ? I.pathOf(g.section) : '—';
+  const st = u ? ({ received: 'تم الاستلام', processing: 'جاري القراءة…', review: 'جاهز للمراجعة', approved: 'معتمد', failed: 'فشل' }[u.status] || u.status) : 'مسودات بدون مصدر';
+  const date = u ? new Date(u.created_at).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  let src = '';
+  if (u) {
+    const blob = S.blobs.get(u.id);
+    if (blob) src = blob.pdf ? `<a class="btn sm ghost" target="_blank" rel="noopener" href="${blob.url}">فتح الـ PDF</a>` : `<a href="${blob.url}" target="_blank" rel="noopener"><img class="srcimg" src="${blob.url}" alt="الصورة الأصلية"></a>`;
+    else if (srcIsImage(u) || srcIsPdf(u)) src = `<button class="btn sm ghost" data-act="show-src" data-id="${esc(u.id)}">${srcIsPdf(u) ? 'عرض الـ PDF' : 'عرض الصورة الأصلية'}</button>`;
+    else if (u.file_name) src = `<div class="small muted">${esc(u.file_name)}</div>`;
+  }
+  const id = esc(g.id);
+  return `<section class="card pad icard"><div class="ihead"><div><b>${esc(path)}</b><div class="small muted">${st}${date ? ' · ' + esc(date) : ''} · ${n} كلمة</div></div>
+    <div class="iacts">${n ? `<button class="btn sm" data-act="approve-g" data-id="${id}">${ic('check')} اعتماد (${n})</button>` : ''}${u ? `<button class="btn sm ghost" data-act="rerun-g" data-id="${id}">${ic('refresh')} إعادة</button>` : ''}<button class="btn sm danger" data-act="del-g" data-id="${id}">${ic('trash')} مسح</button></div></div>
+    ${u && u.error ? `<div class="fb bad">${esc(u.error)}</div>` : ''}${u && u.status === 'processing' ? '<p class="small muted">لو فضلت «جاري القراءة» أكتر من دقيقتين اضغط «إعادة».</p>' : ''}
+    <div class="igrid"><div class="isrc">${src}</div><div class="ilist">${g.words.map(inboxRow).join('') || '<p class="muted small">مفيش كلمات في الرفعة دي.</p>'}</div></div></section>`;
+}
+function drawInbox() {
+  const y = window.scrollY, groups = inboxGroups(), total = S.inbox.words.length;
+  shell({ title: 'صندوق المراجعة', back: '#/', right: total ? `<button class="btn sm" data-act="approve-all">${ic('check')} اعتماد الكل (${total})</button>` : '',
+    body: groups.length ? groups.map(inboxCard).join('') : '<div class="card pad center"><p>مفيش حاجة للمراجعة.</p><p class="small muted">ابعت صور جداول الكلمات للبوت وهتظهر هنا.</p></div>' });
+  window.scrollTo(0, y);
+}
+async function approveWords(ids) { for (let i = 0; i < ids.length; i += 100) must(await sb.from('words').update({ status: 'approved' }).in('id', ids.slice(i, i + 100))); }
+async function deleteWords(ids) { for (let i = 0; i < ids.length; i += 100) must(await sb.from('words').delete().in('id', ids.slice(i, i + 100))); }
+function dropDrafts(ids) { const s = new Set(ids); S.inbox.words = S.inbox.words.filter(w => !s.has(w.id)); S.drafts = S.inbox.words.length; }
+
+/* ============ Telegram link panel ============ */
+async function tgPanel() {
+  modal('<h3>ربط تيليجرام</h3><div id="tgp" class="muted">جاري الفحص…</div><div class="row"><button type="button" class="btn ghost" data-act="cancel">إغلاق</button></div>');
+  await tgRender();
+}
+function tgFix(info) {
+  const ref = new URL(SUPABASE_URL).hostname.split('.')[0], again = '<button class="btn sm" data-act="tg-recheck">إعادة الفحص</button>';
+  if (!(info.code === 'no_token' || /TELEGRAM_BOT_TOKEN/.test(info.error || ''))) {
+    return `<div class="fb bad">${esc(info.error || 'تعذّر الاتصال بالبوت')}</div>${info.code === 'bad_token' ? '<p class="tgnote">السر موجود لكن تيليجرام رفض التوكن. انسخه من BotFather كامل من غير مسافات (شكله <code>123456789:AA…</code>) وحدّث السر.</p>' : ''}${again}`;
+  }
+  const seen = Array.isArray(info.secrets_seen) ? info.secrets_seen : null;
+  const seenTxt = !seen ? '' : seen.length
+    ? `<p class="tgnote">الأسرار اللي الدالة شايفاها دلوقتي: ${seen.map(n => `<code>${esc(n)}</code>`).join(' ')}<br>لو التوكن متسجّل باسم من دول، امسحه وأضفه باسم <code>TELEGRAM_BOT_TOKEN</code> بالظبط.</p>`
+    : '<p class="tgnote">الدالة مش شايفة أي أسرار مضافة. غالبًا السر اتضاف في مشروع تاني (أو حساب تاني) أو لسه ما اتحفظش.</p>';
+  return `<div class="fb bad">الدالة مش شايفة سر TELEGRAM_BOT_TOKEN</div>
+    <ol class="tgsteps"><li>افتح <a href="https://supabase.com/dashboard/project/${esc(ref)}/functions/secrets" target="_blank" rel="noopener">صفحة الأسرار في مشروع vocab-app</a> (من نفس حساب Supabase اللي فيه المشروع ده).</li>
+    <li>اضغط <b>Add new secret</b>: الاسم <code>TELEGRAM_BOT_TOKEN</code> بالظبط (حروف كبيرة وبدون مسافات)، والقيمة توكن البوت من BotFather.</li>
+    <li>احفظ، وارجع هنا واضغط «إعادة الفحص». (لو لسه بنفس الرسالة استنى دقيقة وأعد الفحص.)</li></ol>${seenTxt}${again}`;
+}
+async function tgRender(msg = '') {
+  if (!$('#tgp')) return;
+  const [prof, info] = await Promise.all([
+    sb.from('profiles').select('*').maybeSingle().then(r => r.data || null),
+    fnJson('telegram-webhook', {}, '?action=info').catch(e => ({ ok: false, error: e.message }))
+  ]);
+  const box = $('#tgp'); if (!box) return;
+  const linked = !!(prof && prof.telegram_user_id);
+  const live = prof && prof.link_code && prof.link_code_expires_at && new Date(prof.link_code_expires_at) > new Date();
+  let h = msg ? `<div class="okbox">${esc(msg)}</div>` : '';
+  if (!info.ok) h += tgFix(info);
+  else {
+    h += `<div class="tgrow">البوت: <a href="https://t.me/${esc(info.bot_username)}" target="_blank" rel="noopener"><b>@${esc(info.bot_username)}</b></a></div>
+    <div class="tgrow">الـ webhook: ${info.webhook_set ? 'شغّال' : 'غير مفعّل'}${info.pending ? ` · ${info.pending} رسالة معلّقة` : ''}${info.last_error ? `<div class="small" style="color:var(--bad)">${esc(info.last_error)}</div>` : ''}</div>
+    <button class="btn sm ghost" data-act="tg-setup">${info.webhook_set ? 'تحديث الـ webhook' : 'تفعيل البوت'}</button>
+    <div class="tgrow">حسابك: ${linked ? 'مربوط' : 'غير مربوط'}</div><button class="btn sm" data-act="tg-code">${linked ? 'ربط حساب تيليجرام آخر' : 'توليد كود الربط'}</button>`;
+    if (live) h += `<div class="code">${esc(prof.link_code)}</div><p class="small muted">ابعت للبوت: <code dir="ltr">/start ${esc(prof.link_code)}</code> أو <a href="https://t.me/${esc(info.bot_username)}?start=${encodeURIComponent(prof.link_code)}" target="_blank" rel="noopener">افتح البوت بالكود</a>. الكود صالح 15 دقيقة ولمرة واحدة.</p>`;
+  }
+  box.className = ''; box.innerHTML = h;
+}
+
+/* ============ pictures ============ */
+async function pickPicture(w) {
+  S.picWord = w.id;
+  modal(`<h3>صورة لكلمة «${esc(w.en)}»</h3><form data-form="pic-search" class="row" style="margin:0 0 10px"><input class="tin" name="q" ${ENA} style="margin:0" value="${esc(w.image_query || w.en)}" required><button class="btn" style="flex:none">بحث</button></form><div id="pgrid" class="pgrid"></div><p class="small muted">الصور من Openverse وWikimedia Commons (رخص حرة). بنحفظ نسخة صغيرة والاعتماد بيتسجل تلقائيًا.</p><div class="row"><button type="button" class="btn ghost" data-act="cancel">إغلاق</button></div>`);
+  await picSearch(w.image_query || w.en);
+}
+async function picSearch(q) {
+  const g = $('#pgrid'); if (!g) return;
+  g.innerHTML = '<p class="muted small">جاري البحث…</p>'; S.picQuery = q;
+  try {
+    const r = await fnJson('word-image', { action: 'search', query: q });
+    S.picCands = r.candidates || [];
+    const g2 = $('#pgrid'); if (!g2) return;
+    g2.innerHTML = S.picCands.length ? S.picCands.map((c, i) => `<button class="pthumb" data-act="pic-save" data-i="${i}" title="${esc(creditPlain(c.credit))}"><img src="${esc(c.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"></button>`).join('') : '<p class="muted small">مفيش نتائج. جرّب كلمة بحث تانية.</p>';
+  } catch (e) { const g2 = $('#pgrid'); if (g2) g2.innerHTML = `<p class="small" style="color:var(--bad)">${esc(friendlyErr(e))}</p>`; }
+}
+
+/* ============ export (Excel / PDF-by-print) ============ */
+function ensureXlsx() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; s.onload = res; s.onerror = () => rej(new Error('تعذّر تحميل مكتبة Excel')); document.head.appendChild(s); });
+}
+const safeName = s => String(s || '').replace(/[\\/:*?"<>|]+/g, ' ').trim().slice(0, 60) || 'words';
+const wordsRows = (list, pathFn) => [['المسار', 'English', 'النوع', 'المعنى', 'النطق', 'مثال', 'ترجمة المثال', 'مكتملة'], ...list.map(w => [pathFn(w), w.en, w.pos || '', w.ar || '', w.pron_ar || '', w.example_en || '', w.example_ar || '', w.done ? 'نعم' : 'لا'])];
+async function saveXlsx(rows, name) {
+  await ensureXlsx();
+  const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = [{ wch: 28 }, { wch: 22 }, { wch: 8 }, { wch: 24 }, { wch: 22 }, { wch: 40 }, { wch: 40 }, { wch: 8 }];
+  const wb = XLSX.utils.book_new(); wb.Workbook = { Views: [{ RTL: true }] }; XLSX.utils.book_append_sheet(wb, ws, 'Words');
+  XLSX.writeFile(wb, safeName(name) + '.xlsx');
+}
+function printWords(title, sub, list) {
+  const w = window.open('', '_blank'); if (!w) return toast('اسمح بالنوافذ المنبثقة عشان تفتح صفحة الطباعة', 'bad');
+  const rows = list.map((x, i) => `<tr><td>${i + 1}</td><td dir="ltr"><b>${esc(x.en)}</b> <small>${esc(x.pos)}</small></td><td>${esc(x.ar)}</td><td>${esc(x.pron_ar)}</td><td dir="ltr">${esc(x.example_en)}${x.example_ar ? `<br><span dir="rtl">${esc(x.example_ar)}</span>` : ''}</td></tr>`).join('');
+  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;margin:24px;color:#111}h1{margin:0 0 4px;font-size:22px}p{margin:0 0 14px;color:#555}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px 8px;text-align:right;font-size:14px;vertical-align:top}th{background:#eef0f6}td[dir=ltr]{text-align:left}small{color:#666}@media print{body{margin:10mm}}</style></head><body><h1>${esc(title)}</h1><p>${esc(sub)} · ${list.length} كلمة</p><table><thead><tr><th>#</th><th>English</th><th>المعنى</th><th>النطق</th><th>مثال</th></tr></thead><tbody>${rows}</tbody></table></body></html>`);
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 400);
+}
+async function exportCourse(course) {
+  const words = await fetchAll((a, b) => sb.from('words').select('*, sections!inner(course_id)').eq('sections.course_id', course.id).eq('status', 'approved').order('section_id').order('position').order('id').range(a, b));
+  if (!words.length) return toast('مفيش كلمات للتصدير', 'bad');
+  const by = S.tree.by;
+  const pathFn = w => { const names = []; let n = by.get(w.section_id), i = 0; while (n && i++ < 30) { names.unshift(n.title); n = n.parent_id ? by.get(n.parent_id) : null; } return names.join(' / '); };
+  await saveXlsx(wordsRows(words, pathFn), course.title);
+}
+
+/* ============ actions ============ */
+Object.assign(ACTIONS, {
+  'tg-panel': () => tgPanel(),
+  'tg-recheck': async () => { const b = $('#tgp'); if (b) { b.className = 'muted'; b.textContent = 'جاري الفحص…'; } await tgRender(); },
+  'tg-setup': async () => {
+    const body = {}; if (location.protocol === 'https:') body.app_url = location.origin + location.pathname.replace(/[^/]*$/, '');
+    const r = await fnJson('telegram-webhook', body, '?action=setup');
+    if (!r.ok) toast(r.error || 'فشل تفعيل البوت', 'bad');
+    await tgRender(r.ok ? 'تم تفعيل البوت' : '');
+  },
+  'tg-code': async () => {
+    const A = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', rnd = crypto.getRandomValues(new Uint8Array(8));
+    const code = [...rnd].map(b => A[b % A.length]).join('');
+    must(await sb.from('profiles').upsert({ owner_id: S.user.id, link_code: code, link_code_expires_at: new Date(Date.now() + 15 * 60 * 1000).toISOString() }, { onConflict: 'owner_id' }));
+    await tgRender();
+  },
+  'show-src': async el => {
+    const id = el.dataset.id, u = S.inbox.ups.find(x => x.id === id); if (!u) return;
+    el.disabled = true; el.textContent = 'جاري التحميل…';
+    try {
+      const r = await fnCall('tg-file', { upload_id: id });
+      if (!r.ok) { const j = await r.json().catch(() => null); throw new Error((j && j.error) || 'تعذّر تحميل الملف'); }
+      S.blobs.set(id, { url: URL.createObjectURL(await r.blob()), pdf: srcIsPdf(u) });
+      drawInbox();
+    } catch (e) { drawInbox(); throw e; }
+  },
+  'approve-g': async el => {
+    const g = findGroup(el.dataset.id); if (!g || !g.words.length) return;
+    const ids = g.words.map(w => w.id); await approveWords(ids);
+    if (g.up) { must(await sb.from('uploads').update({ status: 'approved' }).eq('id', g.up.id)); g.up.status = 'approved'; }
+    dropDrafts(ids); drawInbox(); toast(`تم اعتماد ${ids.length} كلمة`);
+  },
+  'approve-all': async () => {
+    const ids = S.inbox.words.map(w => w.id); if (!ids.length) return;
+    if (!confirm(`اعتماد كل الكلمات (${ids.length})؟`)) return;
+    await approveWords(ids);
+    const upIds = [...new Set(S.inbox.words.map(w => w.upload_id).filter(Boolean))];
+    for (let i = 0; i < upIds.length; i += 100) must(await sb.from('uploads').update({ status: 'approved' }).in('id', upIds.slice(i, i + 100)));
+    S.inbox.ups.forEach(u => { if (upIds.includes(u.id)) u.status = 'approved'; });
+    dropDrafts(ids); drawInbox(); toast(`تم اعتماد ${ids.length} كلمة`);
+  },
+  'del-g': async el => {
+    const g = findGroup(el.dataset.id); if (!g) return;
+    if (!confirm(g.words.length ? `مسح ${g.words.length} كلمة مسودة من الرفعة دي؟` : 'مسح الرفعة دي؟')) return;
+    await deleteWords(g.words.map(w => w.id));
+    if (g.up) { must(await sb.from('uploads').delete().eq('id', g.up.id)); S.inbox.ups = S.inbox.ups.filter(u => u.id !== g.up.id); const b = S.blobs.get(g.up.id); if (b) { URL.revokeObjectURL(b.url); S.blobs.delete(g.up.id); } }
+    dropDrafts(g.words.map(w => w.id)); drawInbox();
+  },
+  'del-draft': async el => {
+    const id = el.closest('.irow').dataset.id; must(await sb.from('words').delete().eq('id', id)); dropDrafts([id]); drawInbox();
+  },
+  'rerun-g': async el => {
+    const g = findGroup(el.dataset.id); if (!g || !g.up) return;
+    el.disabled = true; toast('جاري إعادة القراءة… ممكن ياخد دقيقة');
+    const r = await fnJson('extract-words', { upload_id: g.up.id });
+    await viewInbox();
+    toast(r.ok ? `اتستخرج ${r.count} كلمة` : (r.error || 'فشلت إعادة القراءة'), r.ok ? '' : 'bad');
+  },
+  'pic-save': async el => {
+    const c = (S.picCands || [])[+el.dataset.i], w = S.lesson && S.lesson.words.find(x => x.id === S.picWord); if (!c || !w) return;
+    el.disabled = true;
+    const r = await fnJson('word-image', { action: 'save', word_id: w.id, source: c.source, ref: c.ref, query: S.picQuery });
+    if (!r.ok) { el.disabled = false; return toast(r.error || 'تعذّر حفظ الصورة', 'bad'); }
+    w.image_path = r.image_path; w.image_credit = r.image_credit; closeModal(); drawWordList(); toast('تم حفظ الصورة');
+  },
+  'auto-images': async el => {
+    const L = S.lesson, todo = L.words.filter(w => !w.image_path).slice(0, 40);
+    if (!todo.length) return toast('كل الكلمات لها صور بالفعل');
+    const label = el.innerHTML; el.disabled = true; let done = 0, ok = 0;
+    await pool(todo, 3, async w => {
+      try { const r = await fnJson('word-image', { action: 'auto', word_id: w.id }); if (r.ok) { w.image_path = r.image_path; w.image_credit = r.image_credit; ok++; } } catch (e) { console.error(e); }
+      el.textContent = `${++done}/${todo.length}`;
+    });
+    el.disabled = false; el.innerHTML = label;
+    if (S.lesson === L) drawWordList();
+    toast(`تمت إضافة ${ok} صورة من ${todo.length}`);
+  },
+  'auto-audio': async el => {
+    const L = S.lesson, todo = L.words.filter(w => !w.audio_path).slice(0, 60);
+    if (!todo.length) return toast('كل الكلمات لها نطق محفوظ');
+    const label = el.innerHTML; el.disabled = true; let done = 0, ok = 0;
+    await pool(todo, 3, async w => {
+      try { const r = await fnJson('word-audio', { word_id: w.id }); if (r.ok) { w.audio_path = r.audio_path; w.audio_credit = r.audio_credit; ok++; } } catch (e) { console.error(e); }
+      el.textContent = `${++done}/${todo.length}`;
+    });
+    el.disabled = false; el.innerHTML = label;
+    toast(`اتحفظ نطق ${ok} كلمة من ${todo.length} — الباقي بيتنطق بصوت المتصفح`);
+  },
+  'export-lesson': async () => {
+    const L = S.lesson; if (!L.words.length) return toast('مفيش كلمات للتصدير', 'bad');
+    const k = await sheet('تصدير الدرس', [{ key: 'xlsx', label: 'ملف Excel (.xlsx)' }, { key: 'pdf', label: 'PDF (افتح الطباعة واحفظ كـ PDF)' }]);
+    const full = [L.path, L.sec.title].filter(Boolean).join(' / ');
+    if (k === 'xlsx') await saveXlsx(wordsRows(L.words, () => full), L.sec.title);
+    else if (k === 'pdf') printWords(L.sec.title, full, L.words);
+  }
+});
+Object.assign(FORMS, { 'pic-search': async form => { await picSearch(String(new FormData(form).get('q')).trim()); } });
+
+/* ============ import words from Excel / CSV (+ ready-made AI prompt) ============ */
+const IMPORT_PROMPT = `انت بتساعدني أستخرج مفردات من صفحة كتاب إنجليزي. مرفق صورة صفحة الكلمات.
+
+المطلوب: ملف Excel (.xlsx) واحد فيه ورقة واحدة، والصف الأول عناوين الأعمدة بالظبط وبالترتيب ده:
+en | ar | pos | example_en | example_ar
+
+القواعد:
+1) en: الكلمة أو العبارة الإنجليزية زي ما هي مكتوبة في الصورة بالحرف (نفس الإملاء، من غير تغيير ولا تصحيح ولا إعادة صياغة). لو جنبها نوعها بين قوسين زي (n.) أو (v.) شيله من العمود ده وحطه في pos.
+2) ar: المعنى العربي زي ما هو مكتوب في الصورة بالظبط، من غير تغيير ولا إضافة. لو مفيش معنى عربي مكتوب للكلمة في الصورة سيب الخانة فاضية ومتخترعش معنى.
+3) pos: نوع الكلمة مختصر زي ما في الصورة: n. / v. / adj. / adv. / prep. / conj. / pron. / phr. لو مش مكتوب في الصورة استنتجه من معنى الكلمة.
+4) example_en: جملة إنجليزية قصيرة وواضحة (من 6 لـ 14 كلمة) فيها الكلمة نفسها بنفس معناها في الصورة، بحيث المعنى يتفهم من الجملة. الأفضل تكون على أسلوب أسئلة امتحانات الثانوية العامة في مصر (زي جمل أسئلة الـ Vocabulary والـ Grammar وقطع القراءة). لو تعرف جملة فعلًا جت في امتحان ثانوية عامة وفيها الكلمة استخدمها، ولو مش متأكد اكتب جملة جديدة بنفس الأسلوب والمستوى. متكتبش مصدر الجملة ولا السنة ومتقولش إنها من امتحان معين. لو في الصورة مثال استخدمه بعد ما تضبطه على نفس الأسلوب.
+5) example_ar: ترجمة الجملة اللي في example_en للعربي، ترجمة طبيعية وسليمة (مش حرفية كلمة بكلمة)، ولازم الكلمة فيها تتترجم بنفس المعنى المكتوب في عمود ar. لو example_en فاضي سيب example_ar فاضي.
+6) صف واحد لكل كلمة، بنفس ترتيب ظهورها في الصورة، من غير تكرار ومن غير ما تنسى أي كلمة.
+7) من غير أعمدة تانية ولا ورقات تانية ولا عناوين ولا شرح.
+
+لو مقدرتش تطلّع ملف Excel، اكتب النتيجة كجدول CSV جوه code block بنفس الأعمدة والترتيب.`;
+
+const hkey = s => String(s ?? '').toLowerCase().replace(/[ً-ٰٟـ]/g, '').replace(/[إأآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^a-zء-ي]/g, '');
+const HMAP = new Map(Object.entries({
+  en: ['en', 'english', 'eng', 'word', 'words', 'englishword', 'الكلمة', 'كلمة', 'انجليزي', 'الانجليزي', 'الانجليزية', 'انجليزية', 'إنجليزي', 'الإنجليزي', 'الإنجليزية'],
+  ar: ['ar', 'arabic', 'meaning', 'translation', 'arabicmeaning', 'عربي', 'العربي', 'العربية', 'عربية', 'المعنى', 'معنى', 'الترجمة', 'ترجمة'],
+  pos: ['pos', 'type', 'wordtype', 'partofspeech', 'النوع', 'نوع', 'نوع الكلمة'],
+  example_en: ['exampleen', 'example', 'examples', 'examplesentence', 'sentence', 'ex', 'مثال', 'المثال', 'جملة', 'الجملة'],
+  example_ar: ['examplear', 'examplearabic', 'arabicexample', 'arabicsentence', 'exar', 'ترجمة المثال', 'ترجمة الجملة', 'مثال عربي', 'المثال بالعربي', 'معنى المثال'],
+pron_ar: ['pronar', 'pron', 'pronunciation', 'النطق', 'نطق']
+}).flatMap(([f, names]) => names.map(n => [hkey(n), f])));
+
+/* tolerant CSV / TSV / "| markdown |" table parser (UTF-8, quotes, fenced code blocks) */
+function parseDelimited(text) {
+  text = String(text ?? '').replace(/^﻿/, '').replace(/\r\n?/g, '\n');
+  const lines = text.split('\n').filter(l => !/^\s*```/.test(l) && !(/-{2,}/.test(l) && /^[\s|:+-]+$/.test(l)));
+  const sample = lines.find(l => l.trim()) || '';
+  const n = d => sample.split(d).length - 1;
+  const d = /^\s*\|/.test(sample) ? '|' : ['\t', ',', ';', '|'].reduce((b, x) => n(x) > n(b) ? x : b, '\t');
+  const src = (d === '|' ? lines.map(l => /^\s*\|/.test(l) ? l.replace(/^\s*\|/, '').replace(/\|\s*$/, '') : l) : lines).join('\n');
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < src.length; i++) {
+    const c = src[i];
+    if (q) { if (c === '"') { if (src[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+    else if (c === '"' && !cur.trim()) { q = true; cur = ''; }
+    else if (c === d) { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += c;
+  }
+  row.push(cur); rows.push(row);
+  return rows;
+}
+async function readImportFile(file) {
+  if (file.size > 5 * 1024 * 1024) throw new Error('الملف كبير (أكتر من 5 ميجا)');
+  if (/\.(xlsx|xlsm|xls)$/i.test(file.name)) {
+    await ensureXlsx();
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    for (const name of wb.SheetNames) {
+      const g = XLSX.utils.sheet_to_json(wb.Sheets[name], { header: 1, raw: false, defval: '' });
+      if (g.some(r => r.some(c => String(c).trim()))) return g;
+    }
+    return [];
+  }
+  const buf = new Uint8Array(await file.arrayBuffer()); let t;
+  if (buf[0] === 0xFF && buf[1] === 0xFE) t = new TextDecoder('utf-16le').decode(buf);
+  else { try { t = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { t = new TextDecoder('windows-1256').decode(buf); } }
+  return parseDelimited(t);
+}
+const impClean = (s, n) => String(s ?? '').replace(/[‎‏‪-‮]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
+function importRows(grid) {
+  grid = grid.map(r => r.map(c => String(c ?? '').trim())).filter(r => r.some(Boolean));
+  if (!grid.length) return [];
+  const head = grid[0].map(c => HMAP.get(hkey(c)) || null);
+  let col = { en: 0, ar: 1, pos: 2, example_en: 3, example_ar: 4 }, body = grid;           // no header row: en | ar | pos | example
+  if (head.includes('en')) { col = {}; head.forEach((f, i) => { if (f && !(f in col)) col[f] = i; }); body = grid.slice(1); }
+  const get = (r, f) => col[f] == null ? '' : r[col[f]] || '';
+  return body.map(r => {
+    let en = impClean(get(r, 'en'), 120), pos = impClean(get(r, 'pos'), 24).replace(/^\(+|\)+$/g, '');
+    const m = en.match(/^(.*?)\s*\(\s*(n|v|adj|adv|prep|conj|pron|phr|interj)\.?\s*\)$/i);   // "run (v.)" -> en "run", pos "v."
+    if (m && m[1]) { en = m[1]; if (!pos) pos = m[2].toLowerCase() + '.'; }
+    return { en, pos, ar: impClean(get(r, 'ar'), 200), example_en: impClean(get(r, 'example_en'), 300), example_ar: impClean(get(r, 'example_ar'), 300), pron_ar: impClean(get(r, 'pron_ar'), 80) };
+  }).filter(r => r.en);
+}
+const dupKey = w => (enKey(w.en) || String(w.en || '').toLowerCase()) + '|' + normAr(w.ar);
+function impPrepare(grid) {
+  const have = new Set(S.lesson.words.map(dupKey)), seen = new Set();
+  return importRows(grid).slice(0, 2000).map(r => { const k = dupKey(r), dup = have.has(k) || seen.has(k); seen.add(k); return { ...r, dup }; });
+}
+function impStep1() {
+  modal(`<h3>استيراد كلمات من Excel</h3><div class="impbox">
+    <div class="imp-step"><span class="imp-n">1</span><div><b>انسخ البرومت</b><div class="small muted">ابعته لأي AI (ChatGPT أو Claude أو Gemini) ومعاه صورة صفحة الكلمات.</div></div></div>
+    <textarea class="promptbox" id="imp-prompt" readonly dir="rtl">${esc(IMPORT_PROMPT)}</textarea>
+    <button class="btn" data-act="imp-copy">${ic('copy')} نسخ البرومت</button>
+    <div class="imp-step"><span class="imp-n">2</span><div><b>ارفع الملف اللي رجّعه</b><div class="small muted">Excel أو CSV — الكلمات بتتضاف على طول للدرس ده.</div></div></div>
+    <label class="btn ghost" for="imp-file">${ic('up')} اختر ملف Excel / CSV</label><input type="file" id="imp-file" accept=".xlsx,.xls,.csv,.tsv,.txt,text/csv" hidden>
+    <details class="bulk"><summary>أو الصق الجدول هنا</summary><textarea id="imp-paste" rows="5" dir="auto" placeholder="en,ar,pos,example_en,example_ar&#10;apple,تفاحة,n.,I eat an apple every day.,أنا آكل تفاحة كل يوم."></textarea><button class="btn ghost" data-act="imp-paste">معاينة</button></details>
+    <button class="btn ghost sm" data-act="imp-template">${ic('down2')} نموذج Excel جاهز</button></div>
+    <div class="row"><button type="button" class="btn ghost" data-act="cancel">إغلاق</button></div>`);
+}
+function impPreview() {
+  const rows = S.imp.rows, ok = rows.filter(r => !r.dup), dup = rows.length - ok.length, noAr = ok.filter(r => !r.ar).length;
+  if (!rows.length) return toast('مالقيتش كلمات في الملف. اتأكد إن العمود الأول en والتاني ar.', 'bad');
+  modal(`<h3>معاينة الاستيراد</h3><div class="small muted">هيتضاف في: ${esc(S.lesson.sec.title)}</div>
+    <div class="imp-sum"><span class="badge ok">جاهز للإضافة: ${ok.length}</span>${dup ? `<span class="badge">مكرر (هيتخطى): ${dup}</span>` : ''}${noAr ? `<span class="badge warn">بدون معنى عربي: ${noAr}</span>` : ''}</div>
+    <div class="imp-list">${rows.slice(0, 200).map(r => `<div class="imp-r ${r.dup ? 'dup' : ''} ${!r.ar ? 'noar' : ''}"><span class="e">${esc(r.en)}${r.pos ? `<small>${esc(r.pos)}</small>` : ''}</span><span class="a">${esc(r.ar) || '— بدون معنى —'}</span>${r.example_en ? `<span class="x">${esc(r.example_en)}</span>` : ''}</div>`).join('')}</div>
+    ${rows.length > 200 ? `<p class="small muted">معروض أول 200 صف من ${rows.length}.</p>` : ''}
+    <div class="row"><button type="button" class="btn ghost" data-act="imp-back">رجوع</button><button class="btn" data-act="imp-do" ${ok.length ? '' : 'disabled'}>إضافة ${ok.length} كلمة</button></div>`);
+}
+Object.assign(ACTIONS, {
+  'import-words': () => { if (!S.lesson) return; S.imp = null; impStep1(); },
+  'imp-back': () => impStep1(),
+  'imp-copy': async () => {
+    let ok = false; try { await navigator.clipboard.writeText(IMPORT_PROMPT); ok = true; } catch { const t = $('#imp-prompt'); if (t) { t.select(); try { ok = document.execCommand('copy'); } catch {} } }
+    toast(ok ? 'تم نسخ البرومت' : 'مقدرتش أنسخ تلقائيًا — اضغط مطولًا على النص وانسخه', ok ? '' : 'bad');
+  },
+  'imp-paste': () => { const t = ($('#imp-paste') || {}).value || ''; if (!t.trim()) return toast('الصق الجدول الأول', 'bad'); S.imp = { rows: impPrepare(parseDelimited(t)) }; impPreview(); },
+  'imp-template': async () => saveXlsx([['en', 'ar', 'pos', 'example_en', 'example_ar'], ['apple', 'تفاحة', 'n.', 'I eat an apple every day.', 'أنا آكل تفاحة كل يوم.'], ['run', 'يجري', 'v.', 'He can run very fast.', 'يستطيع أن يجري بسرعة كبيرة.'], ['happy', 'سعيد', 'adj.', 'She is happy today.', 'هي سعيدة اليوم.']], 'vocab-template'),
+  'imp-do': async el => {
+    const L = S.lesson, rows = ((S.imp && S.imp.rows) || []).filter(r => !r.dup); if (!rows.length || !L) return;
+    el.disabled = true; el.textContent = 'جاري الإضافة…';
+    const base = L.words.reduce((m, w) => Math.max(m, w.position), -1) + 1; let added = [], failed = null;
+    try {
+      for (let i = 0; i < rows.length; i += 200) {
+        const part = await insWords(rows.slice(i, i + 200).map((r, j) => ({
+          owner_id: S.user.id, section_id: L.sec.id, en: r.en, pos: orNull(r.pos), ar: orNull(r.ar), pron_ar: orNull(r.pron_ar), example_en: orNull(r.example_en), example_ar: orNull(r.example_ar),
+          ar_source: 'book', status: 'approved', position: base + i + j })));
+        added = added.concat(part);
+      }
+    } catch (e) { failed = e; console.error(e); }
+    L.words.push(...added); S.poolFor = null; S.imp = null;
+    if (S.lesson === L) { drawWordList(); updateLessonProgress(); }
+    closeModal();
+    if (failed) toast(`اتضافت ${added.length} من ${rows.length} فقط — ${friendlyErr(failed)}`, 'bad'); else toast(`تمت إضافة ${added.length} كلمة`);
+  }
+});
+document.addEventListener('change', async e => {
+  const el = e.target; if (el.id !== 'imp-file') return;
+  const f = el.files && el.files[0]; el.value = ''; if (!f || !S.lesson) return;
+  try { S.imp = { rows: impPrepare(await readImportFile(f)) }; impPreview(); }
+  catch (err) { console.error(err); toast(friendlyErr(err), 'bad'); }
+});
+
+/* inline edits of draft words in the Inbox */
+document.addEventListener('change', async e => {
+  const el = e.target; if (!el.matches('.irow [data-f]') || !S.inbox) return;
+  const row = el.closest('.irow'), w = S.inbox.words.find(x => x.id === row.dataset.id), f = el.dataset.f; if (!w) return;
+  const val = el.value.trim();
+  try {
+    if (f === 'en' && !val) { el.value = w.en; return toast('الكلمة الإنجليزية لا يمكن أن تكون فارغة', 'bad'); }
+    const stored = f !== 'en' && val === '' ? null : val;
+    must(await sb.from('words').update({ [f]: stored }).eq('id', w.id)); w[f] = stored;
+  } catch (err) { console.error(err); toast(friendlyErr(err), 'bad'); el.value = w[f] ?? ''; }
+});
+
+/* PWA: installable + app shell works offline (data still needs the network) */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  navigator.serviceWorker.addEventListener('message', e => { if (e.data === 'updated' && !$('#upd')) { const b = document.createElement('button'); b.id = 'upd'; b.textContent = 'في تحديث جديد — اضغط للتحديث'; b.onclick = () => location.reload(); document.body.appendChild(b); } });
+}
+
+
+/* ============ كلماتي الغلط: قايمة + اختبار + PDF ============ */
+IC.flag = '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>';
+const mxKey = () => 'mx-off:' + S.user.id;
+const mxSort = (a, b) => enKey(a.en).localeCompare(enKey(b.en), 'en');
+const mxLetter = w => (enKey(w.en)[0] || '#').toUpperCase();
+async function mxLoad() {
+  const att = await fetchAll((a, b) => sb.from('quiz_attempts').select('wrong_word_ids').range(a, b));
+  const cnt = new Map(); att.forEach(r => new Set(r.wrong_word_ids || []).forEach(id => cnt.set(id, (cnt.get(id) || 0) + 1)));
+  const ids = [...cnt.keys()], rows = [];
+  for (let i = 0; i < ids.length; i += 80) rows.push(...must(await sb.from('words').select('*').in('id', ids.slice(i, i + 80))));
+  const off = new Set(lsGet(mxKey(), [])), by = new Map();
+  rows.forEach(w => {
+    if (off.has(w.id) || !w.en) return;
+    const k = enKey(w.en) + '|' + normAr(w.ar), o = by.get(k);
+    if (o) { o.n += cnt.get(w.id); o.ids.push(w.id); } else by.set(k, { ...w, n: cnt.get(w.id), ids: [w.id] });
+  });
+  return [...by.values()].sort(mxSort);
+}
+async function viewMistakes(sub) {
+  S.view = 'mistakes';
+  if (sub === 'quiz' && S.mq && S.mx) return mxDraw();
+  const tok = ++S.nav; S.mq = null;
+  shell({ title: 'كلماتي الغلط', back: '#/', body: loadingHtml });
+  const items = await mxLoad(); if (tok !== S.nav) return;
+  S.mx = items; mxDraw();
+}
+function mxDraw() {
+  if (S.mq && location.hash === '#/mistakes/quiz') return S.mq.done ? mxResult() : mxAsk();
+  const L = S.mx; let cur = '', rows = '';
+  L.forEach(w => {
+    const l = mxLetter(w); if (l !== cur) { cur = l; rows += `<li class="mxl">${l}</li>`; }
+    rows += `<li class="mxw"><div class="mxe">${esc(w.en)}${w.pos ? `<small>${esc(w.pos)}</small>` : ''}</div><div class="mxa">${esc(w.ar)}</div>${w.n > 1 ? `<span class="mxn" title="عدد مرات الغلط">×${w.n}</span>` : '<span></span>'}<button class="mxx" data-act="mx-del" data-id="${esc(w.ids[0])}" aria-label="شيل الكلمة من القايمة">${ic('x')}</button></li>`;
+  });
+  shell({ title: 'كلماتي الغلط', back: '#/', sub: L.length ? `${L.length} كلمة · مرتبة أبجديًا` : '', body: L.length ? `
+    <div class="card pad mxbar"><div class="row" style="margin-top:0"><button class="btn" data-act="mx-quiz" data-m="type">اختبرني كتابة</button><button class="btn" data-act="mx-quiz" data-m="pick">اختيار من متعدد</button></div>
+    <div class="row"><button class="btn ghost" data-act="mx-pdf">${ic('down2')} تحميل PDF</button></div></div>
+    <ul class="card mxlist">${rows}</ul>` : '<div class="card pad center"><p>مفيش كلمات غلط لحد دلوقتي.</p><p class="small muted">أي كلمة تغلط فيها في اختبار هتظهر هنا تلقائي.</p></div>' });
+}
+function mxSet() {
+  const Q = S.mq; Q.st = 0; Q.res = null; Q.w = Q.q[0];
+  if (!Q.w) { Q.done = true; return; }
+  if (Q.mode === 'pick') Q.opts = shuffle([Q.w, ...shuffle(S.mx.filter(x => x !== Q.w && enKey(x.en) !== enKey(Q.w.en))).slice(0, 3)]);
+}
+function mxAnswer(ok, ans) {
+  const Q = S.mq, w = Q.w; if (Q.st) return; Q.st = 1; Q.res = ok; Q.ans = ans;
+  if (!Q.seen.has(w)) { Q.seen.add(w); (ok ? Q.ok : Q.bad).add(w); }
+  if (ok) Q.q.shift(); else Q.q.push(Q.q.shift());
+  mxDraw(); if (ok) Q.t = setTimeout(() => { if (S.mq === Q && Q.st === 1) mxNext(); }, 800);
+}
+function mxNext() { clearTimeout(S.mq.t); mxSet(); mxDraw(); }
+function mxAsk() {
+  const Q = S.mq, w = Q.w, got = Q.total - Q.q.length; let body;
+  if (Q.mode === 'pick') body = `<div class="mxopts">${Q.opts.map((o, i) => `<button class="btn ghost mxo ${Q.st ? (o === w ? 'ok' : o === Q.ans ? 'bad' : '') : ''}" dir="ltr" data-act="mx-pick" data-i="${i}" ${Q.st ? 'disabled' : ''}>${esc(o.en)}</button>`).join('')}</div>`;
+  else body = Q.st ? '' : `<input class="tin mx-in" ${ENA} placeholder="اكتب الكلمة بالإنجليزي" autocomplete="off"><button class="btn wide" data-act="mx-check">تأكيد</button><button class="btn ghost wide" data-act="mx-skip">مش عارفها</button>`;
+  const fb = Q.st ? `<div class="mxfb ${Q.res ? 'ok' : 'bad'}">${Q.res ? 'صح' : 'غلط'} — <b dir="ltr">${esc(w.en)}</b></div>${Q.res ? '' : '<button class="btn wide" data-act="mx-next">التالي</button>'}` : '';
+  shell({ title: 'اختبار كلماتي الغلط', back: '#/mistakes', sub: `<bdi dir="ltr">${got} / ${Q.total}</bdi>`, body: `<div class="card pad center"><div class="bar"><i style="width:${pctOf(got, Q.total)}%"></i></div><p class="muted small">المعنى${w.pos ? ' · <bdi dir="ltr">' + esc(w.pos) + '</bdi>' : ''}</p><h2 class="mxq">${esc(w.ar)}</h2>${body}${fb}</div>` });
+  if (!Q.st && Q.mode === 'type') { const i = $('.mx-in'); if (i) i.focus(); }
+}
+function mxResult() {
+  const Q = S.mq, bad = [...Q.bad].sort(mxSort), sc = Q.ok.size;
+  shell({ title: 'نتيجة الاختبار', back: '#/mistakes', body: `<div class="card pad center"><h2 dir="ltr">${sc} / ${Q.total}</h2><p class="muted">جاوبت صح من أول مرة</p>
+    ${bad.length ? `<h4>لسه محتاجة مراجعة</h4><ul class="wl">${bad.map(w => `<li><b dir="ltr">${esc(w.en)}</b> — ${esc(w.ar)}</li>`).join('')}</ul>` : '<p>ممتاز، كل الكلمات صح.</p>'}
+    ${sc ? `<button class="btn wide" data-act="mx-clear-ok">شيل ${sc} كلمة جاوبتها صح من القايمة</button>` : ''}
+    <button class="btn ghost wide" data-act="mx-quiz" data-m="${Q.mode}">اختبار تاني</button></div>` });
+}
+function mxOff(ws) {
+  const off = new Set(lsGet(mxKey(), [])); ws.forEach(w => w.ids.forEach(id => off.add(id)));
+  lsSet(mxKey(), [...off]); S.mx = S.mx.filter(x => !ws.includes(x));
+}
+function mxPdf() {
+  const L = S.mx; if (!L.length) return toast('مفيش كلمات للتحميل', 'bad');
+  const old = $('#mxsheet'); if (old) old.remove();
+  const d = new Date(), dl = d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+  let cur = '', rows = '';
+  L.forEach(w => {
+    const l = mxLetter(w), g = l !== cur; cur = l;
+    rows += `<tr${g ? ' class="gs"' : ''}><td class="L">${g ? l : ''}</td><td class="e">${esc(w.en)}${w.pos ? `<i>${esc(w.pos)}</i>` : ''}</td><td class="a" dir="rtl">${esc(w.ar || '')}</td><td class="c">${w.n}</td></tr>`;
+  });
+  const el = document.createElement('div'); el.id = 'mxsheet';
+  el.innerHTML = `<div class="bd"><div><h1>كلماتي الغلط</h1><p>مفرداتي · مرتبة أبجديًا مع المعنى</p></div><div class="m"><b>${L.length}</b>كلمة · ${esc(dl)}</div></div>
+    <table dir="ltr"><thead><tr class="sp"><td colspan="4"></td></tr><tr><th></th><th>الكلمة</th><th class="a">المعنى</th><th class="c">الغلطات</th></tr></thead><tbody>${rows}</tbody><tfoot><tr class="sb"><td colspan="4"></td></tr></tfoot></table>`;
+  document.body.appendChild(el);
+  const t = document.title; document.title = 'كلماتي الغلط ' + d.toISOString().slice(0, 10);
+  const end = () => { el.remove(); document.title = t; window.removeEventListener('afterprint', end); };
+  window.addEventListener('afterprint', end);
+  toast('اختار "حفظ كـ PDF" من شاشة الطباعة');
+  setTimeout(() => window.print(), 350);
+}
+Object.assign(ACTIONS, {
+  'mx-quiz': el => {
+    const L = shuffle(S.mx); if (!L.length) return; if (S.mq) clearTimeout(S.mq.t);
+    S.mq = { mode: L.length < 4 ? 'type' : el.dataset.m, q: L, total: L.length, ok: new Set(), bad: new Set(), seen: new Set() };
+    mxSet(); if (location.hash === '#/mistakes/quiz') mxDraw(); else location.hash = '#/mistakes/quiz';
+  },
+  'mx-check': () => { const Q = S.mq, i = $('.mx-in'); if (!Q || Q.st || !i || !i.value.trim()) return; mxAnswer(checkTyped(Q.w, 'ae', i.value), i.value); },
+  'mx-skip': () => { if (S.mq && !S.mq.st) mxAnswer(false, ''); },
+  'mx-pick': el => { const Q = S.mq; if (!Q || Q.st) return; const o = Q.opts[+el.dataset.i]; mxAnswer(o === Q.w, o); },
+  'mx-next': () => { if (S.mq && S.mq.st) mxNext(); },
+  'mx-del': el => { const w = S.mx.find(x => x.ids.includes(el.dataset.id)); if (w) { mxOff([w]); mxDraw(); toast('اتشالت من القايمة'); } },
+  'mx-clear-ok': () => { mxOff([...S.mq.ok]); toast('اتشالت من القايمة'); location.hash = '#/mistakes'; },
+  'mx-pdf': mxPdf
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || !S.mq || S.mq.done || S.view !== 'mistakes' || (e.target.closest && e.target.closest('button,a'))) return;
+  e.preventDefault(); S.mq.st ? ACTIONS['mx-next']() : ACTIONS['mx-check']();
+});
+
+/* ============ boot ============ */
+(async function boot() {
+  const { data: { session } } = await sb.auth.getSession();
+  S.user = session ? session.user : null;
+  sb.auth.onAuthStateChange((_ev, s) => {
+    const was = S.user && S.user.id; S.user = s ? s.user : null;
+    if ((S.user && S.user.id) !== was) setTimeout(route, 0);
+  });
+  route();
+})();
+</script>
+</body>
+</html>
